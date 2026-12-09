@@ -41,5 +41,3 @@ export function getProjects() {
   }).sort((a, b) => (rank.get(a.slug) ?? order.length) - (rank.get(b.slug) ?? order.length)
     || a.title.localeCompare(b.title, 'ko'));
 }
-
-export const selectedSlugs = new Set(['lg-membership', 'konkuk-glocal']);

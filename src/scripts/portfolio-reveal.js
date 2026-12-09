@@ -12,6 +12,7 @@ function setupArchive() {
   const $fallback = $preview.find('[data-preview-fallback]');
   const $title = $preview.find('[data-preview-title]');
   const $description = $preview.find('[data-preview-description]');
+  const $note = $preview.find('[data-preview-note]');
   const $rows = $archive.find('[data-project-group]');
   const $links = $archive.find('[data-archive-link]');
   const $controls = $archive.find('[data-archive-filters]');
@@ -32,6 +33,7 @@ function setupArchive() {
     $(link).addClass('is-active');
     $title.text(data.title);
     $description.text(data.description);
+    $note.text(data.previewNote ?? "").prop("hidden", !data.previewNote);
     $preview.attr('data-portrait', data.previewPortrait);
     imageMotion?.cancel();
 
@@ -78,7 +80,7 @@ function setupArchive() {
 function setupSectionNavigation() {
   const $links = $('.site-header [data-section-link]');
   const sections = [
-    ['projects', 'projects'], ['archive', 'projects'], ['about', 'about'],
+    ['projects', 'projects'], ['about', 'about'],
     ['experience', 'about'], ['contact', 'contact'],
   ].map(([id, link]) => ({ section: document.getElementById(id), link }))
     .filter(({ section }) => section);
@@ -109,7 +111,7 @@ function setupSectionNavigation() {
 
 function setupImageReveal() {
   if (!('IntersectionObserver' in window)) return;
-  const images = document.querySelectorAll('[data-image-reveal], .workroom-detail .project-prose img');
+  const images = document.querySelectorAll('.workroom-detail .project-prose img');
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

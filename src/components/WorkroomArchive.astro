@@ -1,8 +1,15 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { projectGroups, getProjects, selectedSlugs } from '../data/workroom-projects';
+import { projectGroups, getProjects } from '../data/workroom-projects';
 
+import lg from '../assets/projects/lg-membership.webp';
+import konkuk from '../assets/projects/konkuk.webp';
+import cheerExample from '../assets/projects/cheer-now-example.webp';
+import productExample from '../assets/projects/product-ui-example.webp';
+import flameExample from '../assets/projects/flame-fighters-example.webp';
+import botExample from '../assets/projects/support-bot-example.webp';
+import contractExample from '../assets/projects/e-contract-example.webp';
 import animals from '../assets/projects/animals.webp';
 import moody from '../assets/projects/moody-pick.webp';
 import incheon from '../assets/projects/incheon-home.webp';
@@ -15,7 +22,14 @@ import graphic from '../assets/projects/photoshop-gallery.webp';
 import illustrator from '../assets/projects/illustrator-gallery.webp';
 
 const projects = getProjects();
-const previews: Record<string, { image: ImageMetadata; alt: string }> = {
+const previews: Record<string, { image: ImageMetadata; alt: string; example?: boolean; credit?: string }> = {
+  'lg-membership': { image: lg, alt: 'LG전자 멤버십앱의 공개 소개 이미지', credit: '공개 앱 소개 이미지 · Uptodown' },
+  'konkuk-glocal': { image: konkuk, alt: '건국대학교 글로컬캠퍼스 공식 홈페이지 화면' },
+  'cheer-now': { image: cheerExample, alt: '스마트폰과 야구장 입장권, 야구공을 배치한 예시 이미지', example: true },
+  'product-ui': { image: productExample, alt: '운동화와 세 가지 색상 견본을 배치한 예시 이미지', example: true },
+  'flame-fighters': { image: flameExample, alt: '야구 모자, 경기장 배치와 일정표를 담은 예시 이미지', example: true },
+  'support-bot': { image: botExample, alt: '말풍선과 안내 문서, 돋보기로 표현한 챗봇 점검 예시 이미지', example: true },
+  'e-contract': { image: contractExample, alt: '문서와 체크리스트로 표현한 계약 대조 업무 예시 이미지', example: true },
   animals: { image: animals, alt: 'ANIMALS 반응형 개선본의 데스크톱 홈' },
   moody: { image: moody, alt: 'MOODY의 모바일 무드 선택 화면' },
   'incheon-easy': { image: incheon, alt: '인천e지의 AI 여행 추천 홈 화면 개선안' },
@@ -28,25 +42,25 @@ const previews: Record<string, { image: ImageMetadata; alt: string }> = {
   'illustrator-gallery': { image: illustrator, alt: 'Illustrator 작업 갤러리 화면' },
 };
 
-const archive = await Promise.all(projects.filter(({ slug }) => !selectedSlugs.has(slug)).map(async (project) => {
+const archive = await Promise.all(projects.map(async (project) => {
   const preview = previews[project.slug];
-  if (!preview) return { ...project, preview: undefined, thumbnail: undefined, alt: undefined };
+  if (!preview) return { ...project, preview: undefined, thumbnail: undefined, alt: undefined, note: undefined, example: false };
   const isPortrait = preview.image.height > preview.image.width * 1.35;
   const width = Math.min(preview.image.width, 720);
   const [image, thumbnail] = await Promise.all([
     getImage({ src: preview.image, width, format: 'webp' }),
     getImage({ src: preview.image, width: 160, format: 'webp' }),
   ]);
-  return { ...project, preview: image, thumbnail, alt: preview.alt, isPortrait };
+  return { ...project, preview: image, thumbnail, alt: preview.alt, isPortrait, example: !!preview.example, note: preview.credit ?? (preview.example ? "예시 이미지" : undefined) };
 }));
 const initial = archive[0];
 const groups = projectGroups.filter(({ id }) => archive.some(({ group }) => group === id));
 ---
 
-<section class="workroom-section" id="archive" aria-labelledby="archive-title" data-project-archive>
-  <header class="workroom-grid section-heading">
+<section class="workroom-section" id="projects" tabindex="-1" aria-labelledby="archive-title" data-project-archive>
+  <header class="workroom-grid section-heading" id="archive" tabindex="-1">
     <h2 id="archive-title">프로젝트 아카이브</h2>
-    <a class="workroom-link" href={`${import.meta.env.BASE_URL}projects/`}>전체 {projects.length}개 프로젝트 보기 <span aria-hidden="true">↗</span></a>
+    <a class="workroom-link" href={`${import.meta.env.BASE_URL}projects/`}>전체 {projects.length}개 프로젝트 보기</a>
   </header>
 
   <div class="workroom-grid archive-layout">
@@ -62,10 +76,11 @@ const groups = projectGroups.filter(({ id }) => archive.some(({ group }) => grou
           decoding="async"
           hidden={!initial.preview}
         />
-        <span data-preview-fallback hidden={!!initial.preview}>공개된 작업 화면 없음</span>
+        <span data-preview-fallback hidden={!!initial.preview}>미리보기를 불러올 수 없습니다.</span>
       </div>
       <figcaption>
         <strong data-preview-title>{initial.title}</strong>
+        <span class="archive-preview-note" data-preview-note hidden={!initial.note}>{initial.note}</span>
         <p data-preview-description>{initial.description}</p>
       </figcaption>
     </figure>
@@ -88,6 +103,7 @@ const groups = projectGroups.filter(({ id }) => archive.some(({ group }) => grou
               data-preview-width={project.preview?.attributes.width}
               data-preview-height={project.preview?.attributes.height}
               data-preview-alt={project.alt}
+              data-preview-note={project.note}
               data-preview-portrait={project.isPortrait ? 'true' : 'false'}
               data-title={project.title}
               data-description={project.description}
@@ -96,7 +112,7 @@ const groups = projectGroups.filter(({ id }) => archive.some(({ group }) => grou
               <span class="archive-ordinal" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <span class="archive-row-main">
                 <strong>{project.title}</strong>
-                <span>{project.category}{project.year && ` · ${project.year}`}</span>
+                <span>{project.category}{project.year && ` · ${project.year}`}{project.example && " · 예시 이미지"}</span>
                 <span id={`archive-${project.slug}`} class="workroom-sr-only">{project.description}</span>
               </span>
               {project.thumbnail && (
@@ -110,7 +126,7 @@ const groups = projectGroups.filter(({ id }) => archive.some(({ group }) => grou
                   decoding="async"
                 />
               )}
-              <span class="archive-open" aria-hidden="true">↗</span>
+              <span class="archive-open" aria-hidden="true"></span>
             </a>
           </li>
         ))}

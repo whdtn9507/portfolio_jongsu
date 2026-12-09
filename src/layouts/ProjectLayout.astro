@@ -27,7 +27,7 @@ const next = current >= 0 ? projects[current + 1] : undefined;
 <SiteLayout title={`${title} | 한종수`} description={description}>
   <article class="workroom-grid workroom-detail">
     <header class="workroom-detail-header">
-      <a class="workroom-link" href={directory}>전체 프로젝트 <span aria-hidden="true">↗</span></a>
+      <a class="workroom-link" href={directory}>전체 프로젝트</a>
       <p class="workroom-meta">{[category, period].filter(Boolean).join(' / ')}</p>
       <h1>{title}</h1>
       <p>{description}</p>

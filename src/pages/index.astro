@@ -1,84 +1,22 @@
 ---
-import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import WorkspaceHero from '../components/WorkspaceHero.astro';
 import WorkroomArchive from '../components/WorkroomArchive.astro';
-import lg from '../assets/projects/lg-membership.webp';
-import konkuk from '../assets/projects/konkuk.webp';
 
 const home = import.meta.env.BASE_URL;
 const project = (slug: string) => `${home}projects/${slug}/`;
 const contactEmail = 'whdtn9506@naver.com';
-const selected = [
-  {
-    title: 'LG전자 멤버십앱 4.0 운영',
-    type: '실무 · 앱 운영',
-    period: '2022.10 — 2024.07',
-    role: '운영 앱의 신규·개선 화면과 이벤트·당첨자 발표 화면을 만들고, 개발팀과 함께 모바일 표시와 접근성을 확인했습니다.',
-    tools: 'HTML · CSS · JavaScript · jQuery',
-    href: project('lg-membership'),
-    image: lg,
-    alt: 'LG전자 멤버십앱의 공개 소개 화면',
-    credit: '공개 앱 이미지 · Uptodown',
-  },
-  {
-    title: '건국대학교 글로컬캠퍼스 홈페이지 재구축',
-    type: '실무 · 홈페이지 재구축',
-    period: '2024.11 — 2025.03',
-    role: 'PC와 모바일에 맞춰 페이지를 퍼블리싱하고, Chrome·Safari·Edge에서 화면 차이와 접근성을 점검했습니다.',
-    tools: 'HTML · CSS · JavaScript(프로젝트 사용)',
-    href: project('konkuk-glocal'),
-    image: konkuk,
-    alt: '건국대학교 글로컬캠퍼스 공식 홈페이지의 메인 화면',
-    credit: '건국대학교 글로컬캠퍼스 공식 홈페이지 화면',
-  },
-];
 ---
 
 <SiteLayout title="한종수 | JONGSU’S WORKROOM" description="웹 퍼블리셔 한종수의 작업실. 웹·앱 퍼블리싱 실무 사례와 UX/UI 디자인, 업무 자동화 프로젝트를 정리했습니다." workspaceHome>
   <WorkspaceHero />
 
   <div class="workroom-content">
-    <section class="workroom-section" id="projects" tabindex="-1" aria-labelledby="projects-title">
-      <header class="workroom-grid section-heading">
-        <h2 id="projects-title">선정 작업</h2>
-        <p>앱 운영과 홈페이지 재구축에서 맡은 화면 구현과 검수 작업입니다.</p>
-      </header>
-
-      <div class="selected-work">
-        {selected.map((item) => (
-          <article class="workroom-grid selected-project">
-            <figure class="selected-image" data-image-reveal>
-              <Image
-                src={item.image}
-                alt={item.alt}
-                widths={item.image.width > 800 ? [480, 800, 1200] : [480, 800]}
-                sizes="(max-width: 48rem) calc(100vw - 2.25rem), (max-width: 90rem) 56vw, 800px"
-                loading="lazy"
-              />
-            </figure>
-            <div class="selected-copy">
-              <p class="workroom-meta">{item.type} <span aria-hidden="true">/</span> {item.period}</p>
-              <h3>{item.title}</h3>
-              <p>{item.role}</p>
-              <dl>
-                <dt>사용 기술</dt>
-                <dd>{item.tools}</dd>
-                <dt>이미지 출처</dt>
-                <dd>{item.credit}</dd>
-              </dl>
-              <a class="workroom-link" href={item.href} aria-label={`${item.title} 상세 보기`}>프로젝트 상세 보기 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
     <WorkroomArchive />
 
     <section class="workroom-section workroom-grid about-layout" id="about" tabindex="-1" aria-labelledby="about-title">
       <header>
-        <h2 id="about-title">한종수 소개</h2>
+        <h2 id="about-title">소개</h2>
       </header>
       <div class="about-copy">
         <p class="about-lead">디자인을 실제 화면으로 구현하는 웹 퍼블리셔입니다.</p>

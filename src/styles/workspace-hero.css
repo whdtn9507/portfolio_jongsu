@@ -34,8 +34,8 @@
 }
 
 .workspace-copy h1 {
-  font: 850 clamp(3.2rem, 8vw, 8rem) / 0.86 system-ui, sans-serif;
-  letter-spacing: -0.078em;
+  font: 800 clamp(3rem, 6.65vw, 6.625rem) / 0.96 system-ui, sans-serif;
+  letter-spacing: -0.06em;
 }
 
 .workspace-copy h1 > span {
@@ -133,6 +133,6 @@
   }
 
   .workspace-copy h1 {
-    font-size: clamp(3.2rem, 15vw, 6.75rem);
+    font-size: clamp(2.75rem, 12.5vw, 5.75rem);
   }
 }
