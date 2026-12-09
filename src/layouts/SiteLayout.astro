@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import '../styles/portfolio-content.css';
 
 interface Props {
   title: string;
@@ -10,6 +11,8 @@ interface Props {
 const { title, description, workspaceHome = false } = Astro.props;
 const home = import.meta.env.BASE_URL;
 const projects = `${home}projects/`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(`${home}images/workspace/studio-1440.webp`, Astro.site);
 ---
 
 <!doctype html>
@@ -19,21 +22,35 @@ const projects = `${home}projects/`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5efe5" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
     <title>{title}</title>
   </head>
-  <body class:list={{ "workspace-home": workspaceHome }}>
+  <body id="top" class:list={{ "workspace-home": workspaceHome }}>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header wrap">
-      <a class="site-name" href={home} aria-current={Astro.url.pathname === home ? 'page' : undefined}>한종수</a>
+      <a class="site-name" href={home} aria-label="한종수 홈" aria-current={Astro.url.pathname === home ? 'page' : undefined}>한종수</a>
       <nav aria-label="주 메뉴">
-        <a href={projects} aria-current={Astro.url.pathname === projects ? "page" : undefined}>프로젝트</a>
-        <a href={`${home}#about`}>실무 경험</a>
-        <a href={`${home}#contact`}>채용 문의</a>
+        <a href={workspaceHome ? '#projects' : projects} data-section-link="projects" aria-current={Astro.url.pathname === projects ? 'page' : undefined}>프로젝트</a>
+        <a href={`${home}#about`} data-section-link="about">소개</a>
+        <a href={`${home}#contact`} data-section-link="contact">채용 문의</a>
       </nav>
     </header>
-    <main class={workspaceHome ? undefined : "wrap"} id="main" tabindex="-1">
+    <main class={workspaceHome ? undefined : 'workroom-main'} id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer wrap">한종수 <span aria-hidden="true">/</span> 웹 퍼블리싱 · UX/UI 디자인</footer>
+    <footer class="site-footer workroom-footer">
+      <p>© {new Date().getFullYear()} 한종수</p>
+      <nav aria-label="하단 메뉴">
+        <a href={projects}>전체 프로젝트</a>
+        <a href={`${home}#contact`}>채용 문의</a>
+        <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+      </nav>
+    </footer>
   </body>
 </html>

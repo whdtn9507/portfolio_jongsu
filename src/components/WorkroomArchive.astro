@@ -1,0 +1,120 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { projectGroups, getProjects, selectedSlugs } from '../data/workroom-projects';
+
+import animals from '../assets/projects/animals.webp';
+import moody from '../assets/projects/moody-pick.webp';
+import incheon from '../assets/projects/incheon-home.webp';
+import marvel from '../assets/projects/marvel.webp';
+import bvb from '../assets/projects/bvb-history.webp';
+import previous from '../assets/projects/previous-portfolio.webp';
+import cgv from '../assets/projects/cgv.webp';
+import chainit from '../assets/projects/chainit.webp';
+import graphic from '../assets/projects/photoshop-gallery.webp';
+import illustrator from '../assets/projects/illustrator-gallery.webp';
+
+const projects = getProjects();
+const previews: Record<string, { image: ImageMetadata; alt: string }> = {
+  animals: { image: animals, alt: 'ANIMALS 반응형 개선본의 데스크톱 홈' },
+  moody: { image: moody, alt: 'MOODY의 모바일 무드 선택 화면' },
+  'incheon-easy': { image: incheon, alt: '인천e지의 AI 여행 추천 홈 화면 개선안' },
+  marvel: { image: marvel, alt: 'MARVEL 콘텐츠 사이트의 영화 포스터 목록' },
+  'bvb-history': { image: bvb, alt: 'BVB History 홈페이지 상단 화면' },
+  'previous-portfolio': { image: previous, alt: '이전 포트폴리오의 메인 화면' },
+  cgv: { image: cgv, alt: '영화 콘텐츠를 배치한 CGV 개인 작업 화면' },
+  chainit: { image: chainit, alt: 'CHAINIT 브랜드 소개 페이지 상단' },
+  'graphic-gallery': { image: graphic, alt: 'Photoshop 그래픽 작업 갤러리 화면' },
+  'illustrator-gallery': { image: illustrator, alt: 'Illustrator 작업 갤러리 화면' },
+};
+
+const archive = await Promise.all(projects.filter(({ slug }) => !selectedSlugs.has(slug)).map(async (project) => {
+  const preview = previews[project.slug];
+  if (!preview) return { ...project, preview: undefined, thumbnail: undefined, alt: undefined };
+  const isPortrait = preview.image.height > preview.image.width * 1.35;
+  const width = Math.min(preview.image.width, 720);
+  const [image, thumbnail] = await Promise.all([
+    getImage({ src: preview.image, width, format: 'webp' }),
+    getImage({ src: preview.image, width: 160, format: 'webp' }),
+  ]);
+  return { ...project, preview: image, thumbnail, alt: preview.alt, isPortrait };
+}));
+const initial = archive[0];
+const groups = projectGroups.filter(({ id }) => archive.some(({ group }) => group === id));
+---
+
+<section class="workroom-section" id="archive" aria-labelledby="archive-title" data-project-archive>
+  <header class="workroom-grid section-heading">
+    <h2 id="archive-title">프로젝트 아카이브</h2>
+    <a class="workroom-link" href={`${import.meta.env.BASE_URL}projects/`}>전체 {projects.length}개 프로젝트 보기 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <div class="workroom-grid archive-layout">
+    <figure class="archive-preview" data-archive-preview data-portrait={initial.isPortrait ? 'true' : 'false'}>
+      <div class="archive-preview-image">
+        <img
+          data-preview-image
+          src={initial.preview?.src}
+          width={initial.preview?.attributes.width}
+          height={initial.preview?.attributes.height}
+          alt={initial.alt ?? ''}
+          loading="lazy"
+          decoding="async"
+          hidden={!initial.preview}
+        />
+        <span data-preview-fallback hidden={!!initial.preview}>공개된 작업 화면 없음</span>
+      </div>
+      <figcaption>
+        <strong data-preview-title>{initial.title}</strong>
+        <p data-preview-description>{initial.description}</p>
+      </figcaption>
+    </figure>
+
+    <div class="archive-index">
+      <div class="archive-filters" role="group" aria-label="프로젝트 분야 필터" data-archive-filters hidden>
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        {groups.map(({ id, label }) => <button type="button" data-filter={id} aria-pressed="false">{label}</button>)}
+      </div>
+      <p class="workroom-sr-only" role="status" data-archive-status></p>
+      <ol class="archive-list">
+        {archive.map((project, index) => (
+          <li data-project-group={project.group}>
+            <a
+              class="archive-row"
+              id={project.slug === 'moody' ? 'moody' : undefined}
+              href={project.href}
+              data-archive-link
+              data-preview-src={project.preview?.src}
+              data-preview-width={project.preview?.attributes.width}
+              data-preview-height={project.preview?.attributes.height}
+              data-preview-alt={project.alt}
+              data-preview-portrait={project.isPortrait ? 'true' : 'false'}
+              data-title={project.title}
+              data-description={project.description}
+              aria-describedby={`archive-${project.slug}`}
+            >
+              <span class="archive-ordinal" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="archive-row-main">
+                <strong>{project.title}</strong>
+                <span>{project.category}{project.year && ` · ${project.year}`}</span>
+                <span id={`archive-${project.slug}`} class="workroom-sr-only">{project.description}</span>
+              </span>
+              {project.thumbnail && (
+                <img
+                  class="archive-thumbnail"
+                  src={project.thumbnail.src}
+                  width={project.thumbnail.attributes.width}
+                  height={project.thumbnail.attributes.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <span class="archive-open" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

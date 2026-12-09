@@ -1,210 +1,140 @@
 ---
+import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import WorkspaceHero from '../components/WorkspaceHero.astro';
-import '../styles/portfolio-content.css';
+import WorkroomArchive from '../components/WorkroomArchive.astro';
+import lg from '../assets/projects/lg-membership.webp';
+import konkuk from '../assets/projects/konkuk.webp';
 
 const home = import.meta.env.BASE_URL;
 const project = (slug: string) => `${home}projects/${slug}/`;
-const description = '웹 퍼블리싱과 UX/UI 디자인을 하는 한종수입니다. 반응형 웹 구현부터 사용자 흐름과 모바일 화면 설계까지 작업 사례를 소개합니다.';
-
 const contactEmail = 'whdtn9506@naver.com';
-
-const workGroups = [
+const selected = [
   {
-    id: 'publishing',
-    title: '웹 퍼블리싱',
-    projects: [
-      {
-        slug: 'lg-membership',
-        title: 'LG전자 멤버십앱 4.0 운영',
-        type: '실무 · 앱 운영',
-        summary: '운영 앱의 신규·개선 화면과 이벤트·당첨자 발표 화면을 구현했습니다.',
-      },
-      {
-        slug: 'konkuk-glocal',
-        title: '건국대학교 글로컬캠퍼스',
-        type: '실무 · 홈페이지 재구축',
-        summary: 'PC·모바일 화면을 구현하고 Chrome·Safari·Edge에서 표시 차이를 점검했습니다.',
-      },
-      {
-        slug: 'animals',
-        title: 'ANIMALS',
-        type: '개인 · 반응형 개선',
-        summary: '동물 보호와 진로를 다룬 사이트의 모바일 메뉴와 탭·팝업 조작을 개선했습니다.',
-      },
-    ],
+    title: 'LG전자 멤버십앱 4.0 운영',
+    type: '실무 · 앱 운영',
+    period: '2022.10 — 2024.07',
+    role: '운영 앱의 신규·개선 화면과 이벤트·당첨자 발표 화면을 만들고, 개발팀과 함께 모바일 표시와 접근성을 확인했습니다.',
+    tools: 'HTML · CSS · JavaScript · jQuery',
+    href: project('lg-membership'),
+    image: lg,
+    alt: 'LG전자 멤버십앱의 공개 소개 화면',
+    credit: '공개 앱 이미지 · Uptodown',
   },
   {
-    id: 'ux-design',
-    title: 'UX/UI 디자인',
-    projects: [
-      {
-        slug: 'moody',
-        title: 'MOODY',
-        type: '팀 · 모바일 앱',
-        summary: '기분에 따라 짧은 여행을 고르는 앱의 디자인 시스템과 상세 화면을 공동 설계했습니다.',
-      },
-      {
-        slug: 'incheon-easy',
-        title: '인천e지 UX/UI 개선',
-        type: '팀 · 관광 앱 개선안',
-        summary: '여행 추천을 발견하고 추천 장소를 패스에 담기까지의 화면 흐름을 공동 설계했습니다.',
-      },
-      {
-        slug: 'cheer-now',
-        title: '응원당장 · 야구 팬 스타터',
-        type: '팀 · 모바일 UX',
-        summary: '처음 온 팬이 응원가와 경기장 이용 정보를 찾도록 팀과 함께 메뉴와 화면을 구성했습니다.',
-      },
-    ],
-  },
-];
-
-const internshipCases = [
-  {
-    slug: 'support-bot',
-    title: '경영지원봇 운영·품질 점검',
-    summary: '반복 질문의 집계 기준을 정리하고, 대기 상태를 안내하는 문구를 제안했습니다.',
-  },
-  {
-    slug: 'e-contract',
-    title: '전자계약 업무 기준·가이드',
-    summary: '수신건을 대조하는 조건을 단계로 나누고, 확인이 어려운 경우의 처리 기준을 문서화했습니다.',
+    title: '건국대학교 글로컬캠퍼스 홈페이지 재구축',
+    type: '실무 · 홈페이지 재구축',
+    period: '2024.11 — 2025.03',
+    role: 'PC와 모바일에 맞춰 페이지를 퍼블리싱하고, Chrome·Safari·Edge에서 화면 차이와 접근성을 점검했습니다.',
+    tools: 'HTML · CSS · JavaScript(프로젝트 사용)',
+    href: project('konkuk-glocal'),
+    image: konkuk,
+    alt: '건국대학교 글로컬캠퍼스 공식 홈페이지의 메인 화면',
+    credit: '건국대학교 글로컬캠퍼스 공식 홈페이지 화면',
   },
 ];
 ---
 
-<SiteLayout title="한종수 | 웹 퍼블리싱 · UX/UI 디자인" description={description} workspaceHome>
+<SiteLayout title="한종수 | JONGSU’S WORKROOM" description="웹 퍼블리셔 한종수의 작업실. 웹·앱 퍼블리싱 실무 사례와 UX/UI 디자인, 업무 자동화 프로젝트를 정리했습니다." workspaceHome>
   <WorkspaceHero />
 
-  <section class="portfolio-section portfolio-capabilities" id="capabilities" tabindex="-1" aria-labelledby="capabilities-title">
-    <header class="portfolio-split-heading" data-reveal>
-      <h2 id="capabilities-title">할 수 있는 일</h2>
-      <p>사용자가 필요한 정보를 찾고 다음 행동을 선택할 수 있도록 화면의 순서를 정합니다. 구현 뒤에는 작은 화면과 키보드에서도 같은 흐름이 이어지는지 확인합니다.</p>
-    </header>
+  <div class="workroom-content">
+    <section class="workroom-section" id="projects" tabindex="-1" aria-labelledby="projects-title">
+      <header class="workroom-grid section-heading">
+        <h2 id="projects-title">선정 작업</h2>
+        <p>앱 운영과 홈페이지 재구축에서 맡은 화면 구현과 검수 작업입니다.</p>
+      </header>
 
-    <div class="portfolio-capability-list" data-reveal>
-      <article>
-        <h3>반응형 화면 구현</h3>
-        <p>디자인 시안을 웹·모바일 화면으로 옮깁니다. 화면 폭에 맞춰 배치를 조정하고, 키보드 조작과 브라우저별 표시 차이를 확인합니다.</p>
-        <a href={project('lg-membership')}>앱 운영 사례 보기</a>
-      </article>
-
-      <article>
-        <h3>사용자 흐름과 UI 설계</h3>
-        <p>사용자 조사와 사용성 테스트에서 막히는 지점을 찾고, 정보구조와 화면의 우선순위를 정리합니다. Figma 목업과 프로토타입으로 팀과 검토합니다.</p>
-        <a href={project('incheon-easy')}>여행 앱 UX/UI 개선 보기</a>
-      </article>
-
-      <article>
-        <h3>업무 흐름과 확인 기준 정리</h3>
-        <p>반복 질문, 대기 상태, 예외 상황을 살펴봅니다. 담당자가 어디서 무엇을 확인해야 하는지 설명 화면과 가이드로 정리합니다.</p>
-        <a href={project('support-bot')}>챗봇 운영 개선 사례 보기</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="portfolio-section portfolio-work" id="projects" tabindex="-1" aria-labelledby="projects-title">
-    <header class="portfolio-section-head" data-reveal>
-      <h2 id="projects-title">프로젝트</h2>
-      <a class="action-pill" href={`${home}projects/`}>전체 프로젝트 보기</a>
-    </header>
-    <div class="portfolio-work-columns" data-reveal>
-      {workGroups.map((group) => (
-        <section class="portfolio-work-group" aria-labelledby={`home-${group.id}`}>
-          <h3 id={`home-${group.id}`}>{group.title}</h3>
-          <ul class="portfolio-work-list">
-            {group.projects.map((item) => (
-              <li id={item.slug === 'moody' ? 'moody' : undefined}>
-                <a class="portfolio-work-link" href={project(item.slug)}>
-                  <span class="portfolio-work-type">{item.type}</span>
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.summary}</p>
-                  </div>
-                  <span class="portfolio-link-circle" aria-hidden="true"></span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </section>
-
-  <section class="portfolio-section portfolio-about" id="about" tabindex="-1" aria-labelledby="about-title">
-    <header data-reveal>
-      <h2 id="about-title">실무 경험</h2>
-      <p class="portfolio-section-summary">
-        약 3년간 웹과 모바일 화면을 구현하고 운영했습니다. UX/UI 팀 프로젝트에서는 사용자 조사와 화면 설계를, 인턴 업무에서는 담당자가 정보를 찾고 확인하는 과정의 개선을 경험했습니다.
-      </p>
-    </header>
-
-    <div class="portfolio-career" data-reveal>
-      <article class="portfolio-role">
-        <p class="portfolio-date"><time datetime="2026-08-24">2026.08.24</time> — <time datetime="2026-11-23">2026.11.23</time></p>
-        <h3>샌드박스네트워크</h3>
-        <p class="portfolio-role-name">법무팀 인턴</p>
-        <p>경영지원봇의 반복 질문과 문서 참고 여부를 점검하고, 대기 상태 안내와 운영 점검 기준을 정리했습니다. 전자계약 수신건은 대조할 조건과 담당자가 확인해야 할 예외를 문서화했습니다.</p>
-        <ul class="portfolio-case-list">
-          {internshipCases.map((item) => (
-            <li>
-              <a href={project(item.slug)}>{item.title}</a>
-              <p>{item.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </article>
-
-      <article class="portfolio-role">
-        <p class="portfolio-date">2022.10 — 2025.07</p>
-        <h3>지엠솔루션</h3>
-        <p class="portfolio-role-name">MK팀 선임 · 웹 퍼블리셔</p>
-        <p>LG전자 멤버십앱 4.0 운영과 건국대학교 글로컬캠퍼스 홈페이지 재구축에 참여했습니다. HTML·CSS·JavaScript·jQuery를 사용해 화면을 구현하고, 반응형 레이아웃·접근성·브라우저별 표시를 검수했습니다.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="portfolio-section portfolio-tools" id="tools" tabindex="-1" aria-labelledby="tools-title">
-    <header class="portfolio-split-heading" data-reveal>
-      <h2 id="tools-title">사용 도구</h2>
-      <p>화면을 설계할 때, 실제로 구현할 때, 팀이 결과를 확인할 때 사용한 도구입니다.</p>
-    </header>
-
-    <dl class="portfolio-tool-list" data-reveal>
-      <div>
-        <dt>웹 퍼블리싱</dt>
-        <dd><strong>HTML · CSS · JavaScript · jQuery · GitHub</strong><p>반응형 화면과 메뉴·탭·팝업 구현, 소스 변경 관리에 사용했습니다. Chrome·Safari·Edge에서 화면 차이를 검수했습니다.</p></dd>
+      <div class="selected-work">
+        {selected.map((item) => (
+          <article class="workroom-grid selected-project">
+            <figure class="selected-image" data-image-reveal>
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={item.image.width > 800 ? [480, 800, 1200] : [480, 800]}
+                sizes="(max-width: 48rem) calc(100vw - 2.25rem), (max-width: 90rem) 56vw, 800px"
+                loading="lazy"
+              />
+            </figure>
+            <div class="selected-copy">
+              <p class="workroom-meta">{item.type} <span aria-hidden="true">/</span> {item.period}</p>
+              <h3>{item.title}</h3>
+              <p>{item.role}</p>
+              <dl>
+                <dt>사용 기술</dt>
+                <dd>{item.tools}</dd>
+                <dt>이미지 출처</dt>
+                <dd>{item.credit}</dd>
+              </dl>
+              <a class="workroom-link" href={item.href} aria-label={`${item.title} 상세 보기`}>프로젝트 상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
       </div>
-      <div>
-        <dt>UX/UI 디자인</dt>
-        <dd><strong>Figma · Photoshop · Illustrator</strong><p>Figma로 화면 흐름과 프로토타입, 팀 디자인 시스템을 작업했습니다. Photoshop과 Illustrator는 그래픽 작업과 이미지 제작에 사용했습니다.</p></dd>
-      </div>
-      <div>
-        <dt>업무 문서화와 운영 점검</dt>
-        <dd><strong>Notion · Google Drive · Google Sheets · Slack · Claude · Codex</strong><p>인턴 업무에서 문서 연동과 답변 로그를 점검하고, 업무 기준과 인수인계 가이드를 정리했습니다. AI 도구로 초안을 만든 뒤 원문과 운영 기준을 대조했습니다.</p></dd>
-      </div>
-    </dl>
-  </section>
+    </section>
 
-  <section class="portfolio-section portfolio-contact" id="contact" tabindex="-1" aria-labelledby="contact-title" data-reveal>
-    <div>
-      <h2 id="contact-title">채용 문의</h2>
-      <p>웹 퍼블리싱과 UX/UI 디자인 포지션에 관심이 있습니다. 채용 제안 시 회사와 포지션, 맡게 될 업무를 함께 알려주시면 확인하겠습니다.</p>
-    </div>
-    <div class="portfolio-contact-actions">
-      <address class="portfolio-contact-email">
-        <a class="action-pill action-pill--primary" href={`mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`}>
-          이메일로 채용 문의
-        </a>
-        <span>{contactEmail}</span>
+    <WorkroomArchive />
+
+    <section class="workroom-section workroom-grid about-layout" id="about" tabindex="-1" aria-labelledby="about-title">
+      <header>
+        <h2 id="about-title">한종수 소개</h2>
+      </header>
+      <div class="about-copy">
+        <p class="about-lead">디자인을 실제 화면으로 구현하는 웹 퍼블리셔입니다.</p>
+        <p>운영 중인 앱과 대학 홈페이지에서 시안을 구현하고, 화면이 작아지거나 브라우저가 달라져도 정보를 읽고 조작할 수 있는지 확인했습니다. UX/UI 팀 작업에서는 사용자가 정보를 찾고 선택하는 흐름부터 팀과 함께 설계했습니다.</p>
+        <dl class="about-tools">
+          <div id="capabilities" tabindex="-1">
+            <dt>웹 퍼블리싱·프론트엔드</dt>
+            <dd><strong>HTML · CSS · JavaScript · jQuery · Git / GitHub</strong><p>반응형 레이아웃과 메뉴·탭·팝업을 구현하고, 키보드 조작과 브라우저별 표시를 검수했습니다.</p></dd>
+          </div>
+          <div id="tools" tabindex="-1">
+            <dt>UX/UI 디자인</dt>
+            <dd><strong>Figma</strong><p>사용자 흐름과 정보구조를 정리하고, 팀 디자인 시스템과 모바일 프로토타입을 작업했습니다.</p></dd>
+          </div>
+          <div>
+            <dt>AI 업무 자동화</dt>
+            <dd><strong>Claude · Codex · Python</strong><p>인턴 업무에서 반복 확인 절차를 정리하고 보조 도구의 실행 오류를 수정했습니다. 분류 결과는 실제 업무 기준과 대조했습니다.</p></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="workroom-section workroom-grid career-layout" id="experience" aria-labelledby="career-title">
+      <header>
+        <h2 id="career-title">실무 경험</h2>
+      </header>
+      <ol class="career-list">
+        <li>
+          <p class="workroom-meta"><time datetime="2026-08-24">2026.08.24</time> — <time datetime="2026-11-23">2026.11.23</time></p>
+          <h3>샌드박스네트워크</h3>
+          <p class="career-role">법무팀 인턴</p>
+          <p>경영지원봇의 답변 로그와 참고 문서를 점검했습니다. 전자계약 수신건의 확인 조건과 담당자가 검토할 예외를 구분해 운영 가이드로 정리했습니다.</p>
+          <div class="workroom-links">
+            <a href={project('support-bot')}>경영지원봇 운영 점검</a>
+            <a href={project('e-contract')}>전자계약 확인 가이드</a>
+          </div>
+        </li>
+        <li>
+          <p class="workroom-meta"><time datetime="2022-10-17">2022.10.17</time> — <time datetime="2025-07-31">2025.07.31</time></p>
+          <h3>지엠솔루션</h3>
+          <p class="career-role">웹 퍼블리셔 · MK팀 선임</p>
+          <p>멤버십 앱 운영 화면을 지속적으로 개선하고, 대학 홈페이지 재구축에서 PC와 모바일 화면 구현을 맡았습니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="workroom-section workroom-grid contact-layout" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <header><h2 id="contact-title">채용 문의</h2></header>
+      <address>
+        <a class="contact-email" href={`mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`}>{contactEmail}</a>
+        <div class="workroom-links">
+          <a href="https://jongsu.framer.website/resume">이력서 보기</a>
+          <a href="https://github.com/whdtn9507">GitHub</a>
+        </div>
       </address>
-      <nav aria-label="채용 참고 링크">
-        <a href="https://jongsu.framer.website/resume">이력서 보기</a>
-        <a href="https://github.com/whdtn9507">GitHub</a>
-      </nav>
-    </div>
-  </section>
+    </section>
+  </div>
 </SiteLayout>
 
 <script src="../scripts/portfolio-reveal.js"></script>

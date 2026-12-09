@@ -1,5 +1,8 @@
 ---
 import SiteLayout from './SiteLayout.astro';
+import { getProjects } from '../data/workroom-projects';
+
+const projects = getProjects();
 
 interface Props {
   frontmatter: {
@@ -14,19 +17,22 @@ interface Props {
 }
 
 const { title, description, category, period, source, demo, repository } = Astro.props.frontmatter;
-const projects = `${import.meta.env.BASE_URL}projects/`;
+const directory = `${import.meta.env.BASE_URL}projects/`;
+const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1);
+const current = projects.findIndex((project) => project.slug === slug);
+const previous = current > 0 ? projects[current - 1] : undefined;
+const next = current >= 0 ? projects[current + 1] : undefined;
 ---
 
 <SiteLayout title={`${title} | 한종수`} description={description}>
-  <article class="project-detail">
-    <header class="detail-header">
-      <a class="back-link action-pill" href={projects}>전체 프로젝트</a>
-      {category && <p class="detail-category">{category}</p>}
+  <article class="workroom-grid workroom-detail">
+    <header class="workroom-detail-header">
+      <a class="workroom-link" href={directory}>전체 프로젝트 <span aria-hidden="true">↗</span></a>
+      <p class="workroom-meta">{[category, period].filter(Boolean).join(' / ')}</p>
       <h1>{title}</h1>
-      <p class="detail-summary">{description}</p>
-      {period && <p class="detail-period">{period}</p>}
+      <p>{description}</p>
       {(demo || repository) && (
-        <nav class="detail-links" aria-label="공개 작업 링크">
+        <nav class="workroom-links" aria-label="공개 작업 링크">
           {demo && <a href={demo}>작업 페이지 열기</a>}
           {repository && <a href={repository}>GitHub 코드</a>}
         </nav>
@@ -35,6 +41,14 @@ const projects = `${import.meta.env.BASE_URL}projects/`;
     <div class="project-prose">
       <slot />
     </div>
-    {source && <p class="detail-source"><a href={source}>Framer 원본 프로젝트</a></p>}
+    {source && <p class="workroom-source"><a href={source}>Framer 원본 프로젝트</a></p>}
+    {(previous || next) && (
+      <nav class="project-pagination" aria-label="인접 프로젝트">
+        {previous && <a href={previous.href} rel="prev"><span>이전 프로젝트</span>{previous.title}</a>}
+        {next && <a href={next.href} rel="next"><span>다음 프로젝트</span>{next.title}</a>}
+      </nav>
+    )}
   </article>
 </SiteLayout>
+
+<script src="../scripts/portfolio-reveal.js"></script>
