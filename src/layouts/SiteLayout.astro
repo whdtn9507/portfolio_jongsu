@@ -4,9 +4,10 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  workspaceHome?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, workspaceHome = false } = Astro.props;
 const home = import.meta.env.BASE_URL;
 ---
 
@@ -16,10 +17,10 @@ const home = import.meta.env.BASE_URL;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="theme-color" content={workspaceHome ? '#f5efe5' : '#f7f6f2'} />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={{ "workspace-home": workspaceHome }}>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header wrap">
       <a class="site-name" href={home} aria-current={Astro.url.pathname === home ? 'page' : undefined}>한종수</a>
@@ -27,7 +28,7 @@ const home = import.meta.env.BASE_URL;
         <a href={`${home}#projects`}>대표 프로젝트 <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
-    <main class="wrap" id="main" tabindex="-1">
+    <main class={workspaceHome ? undefined : "wrap"} id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer wrap">한종수 <span aria-hidden="true">·</span> 웹 퍼블리셔</footer>

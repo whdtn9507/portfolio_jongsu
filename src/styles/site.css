@@ -97,29 +97,6 @@ img {
   font-size: 1.0625rem;
 }
 
-.hero {
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 6vw, 5rem);
-}
-
-.hero h1 {
-  font-size: clamp(2.25rem, 6vw, 5.125rem);
-  font-weight: 700;
-}
-
-.hero-role {
-  color: var(--accent);
-}
-
-.hero-divider {
-  font-weight: 400;
-}
-
-.hero p {
-  max-width: 35rem;
-  margin-top: 1.25rem;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.65vw, 1.25rem);
-}
 
 .split {
   display: grid;
@@ -250,9 +227,5 @@ img {
 @media (max-width: 40rem) {
   .split {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-role {
-    display: inline-block;
   }
 }

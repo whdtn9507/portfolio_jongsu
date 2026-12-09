@@ -36,6 +36,24 @@ npm run preview
 
 Astro 파일의 내부 링크는 `import.meta.env.BASE_URL`에서 시작합니다. `public/images/`에 이미지가 있다면 Astro에서 `src={import.meta.env.BASE_URL + 'images/example.png'}`처럼 연결합니다. 상세 Markdown의 이미지는 글 옆에 두고 `![화면을 설명하는 대체 텍스트](./example.png)`처럼 상대 경로로 참조하면 Astro가 빌드 시 배포 경로를 적용합니다. [Astro 이미지 문서](https://docs.astro.build/en/guides/images/)
 
+## Hero 작업 공간 에셋
+
+작업 공간과 로봇은 첨부 이미지의 클레이 질감을 참고해 ImageGen으로 새로 제작했습니다. 코드 및 UI 화면은 연출 이미지입니다. HTML 링크의 위치는 `src/components/WorkspaceHero.astro`와 `src/styles/workspace-hero.css`에서 수정합니다.
+
+| 에셋 | 경로와 규격 | 용도 |
+| --- | --- | --- |
+| 작업 공간 | `public/images/workspace/studio-1440.webp` (1440×960), `studio-760.webp` (760×507) | 캐릭터, 듀얼 모니터, 책상, 의자, 키보드, 마우스, 책, 노트, 메모 보드와 식물 |
+| 로봇 | `public/images/workspace/robot.webp` (너비 320px, 알파 채널) | 작업 공간 위에서 별도의 깊이로 움직이는 층 |
+| 실시간 3D용 장면 | `public/models/workspace.glb` (향후 제작 경로) | 캐릭터, 듀얼 모니터, 책상과 의자, 입력 기기, 로봇, 책과 노트, 보드와 식물 |
+| 실시간 3D용 화면 텍스처 | `public/models/textures/code-screen.webp`, `design-screen.webp` (향후 제작 경로, 각 1024×512 권장) | HTML·CSS·JS 코드와 디자인 시안 |
+
+실시간 3D 단계에서는 glTF 2.0 GLB에 미터 단위를 적용하고, 클릭 대상 노드를 `character`, `monitor-code`, `monitor-design`, `memo-board`, `robot`으로 구분합니다. 모바일용 GLB는 파일 3MB 이내와 최대 1024px 텍스처를 목표로 합니다. 코드에는 GLB를 가리키는 요청이 없으며, WebP가 표시와 대체 화면을 담당합니다. AI 자동화 링크는 실제 소개 자료를 추가할 때 연결합니다.
+
+사용한 이미지 생성 프롬프트 요약
+
+- 작업 공간: 아이보리 배경의 클레이 스타일 작업 공간, 남성 웹 퍼블리셔, 코드와 UI 디자인 듀얼 모니터, 네이비·오렌지 포인트.
+- 로봇: 네이비 화면과 오렌지 안테나를 가진 크림색 클레이 로봇, 투명 배경.
+
 ## GitHub Pages 설정
 
 1. 현재 설정은 `whdtn9507/portfolio_jongsu`와 예상 주소 `https://whdtn9507.github.io/portfolio_jongsu/`를 기준으로 합니다. 다른 저장소로 옮길 때는 `astro.config.mjs`의 `site`를 `https://<소유자>.github.io`, `base`를 `/<저장소명>/`에 맞춥니다.

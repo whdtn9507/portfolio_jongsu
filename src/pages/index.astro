@@ -1,22 +1,23 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import WorkspaceHero from '../components/WorkspaceHero.astro';
 
 const home = import.meta.env.BASE_URL;
 const introduction = 'PC와 모바일 화면을 구현하고, 브라우저마다 다르게 보이는 부분을 직접 확인하고 수정했습니다.';
 ---
 
-<SiteLayout title="한종수 | 웹 퍼블리셔" description={introduction}>
-  <section class="hero" aria-labelledby="intro-title">
-    <h1 id="intro-title">한종수 <span class="hero-role"><span class="hero-divider">|</span> 웹 퍼블리셔</span></h1>
-    <p>{introduction}</p>
-  </section>
+<SiteLayout title="HAN JONGSU | Portfolio 2027" description={introduction} workspaceHome>
+  <WorkspaceHero />
 
-  <section class="experience split" aria-labelledby="experience-title">
+  <section class="experience split wrap workspace-intro" id="about" tabindex="-1" aria-labelledby="experience-title">
     <h2 id="experience-title">퍼블리싱 실무 경험</h2>
-    <p>LG전자 멤버십 앱 운영과 건국대학교 글로컬캠퍼스 홈페이지 재구축 프로젝트에 참여했습니다.</p>
+    <div>
+      <p>{introduction}</p>
+      <p>LG전자 멤버십 앱 운영과 건국대학교 글로컬캠퍼스 홈페이지 재구축 프로젝트에 참여했습니다.</p>
+    </div>
   </section>
 
-  <section class="projects" id="projects" aria-labelledby="projects-title">
+  <section class="projects wrap" id="projects" tabindex="-1" aria-labelledby="projects-title">
     <h2 id="projects-title">대표 프로젝트</h2>
     <ol class="project-list">
       <li class="project-card split">
@@ -34,7 +35,7 @@ const introduction = 'PC와 모바일 화면을 구현하고, 브라우저마다
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </li>
-      <li class="project-card split">
+      <li class="project-card split" id="moody" tabindex="-1">
         <p class="project-type">팀 UX/UI 프로젝트</p>
         <div>
           <h3>MOODY</h3>
