@@ -20,21 +20,21 @@ const projects = `${import.meta.env.BASE_URL}projects/`;
 <SiteLayout title={`${title} | 한종수`} description={description}>
   <article class="project-detail">
     <header class="detail-header">
-      <a class="back-link" href={projects}><span aria-hidden="true">←</span> 전체 프로젝트</a>
+      <a class="back-link action-pill" href={projects}>전체 프로젝트</a>
       {category && <p class="detail-category">{category}</p>}
       <h1>{title}</h1>
       <p class="detail-summary">{description}</p>
       {period && <p class="detail-period">{period}</p>}
       {(demo || repository) && (
         <nav class="detail-links" aria-label="공개 작업 링크">
-          {demo && <a href={demo}>작업 페이지 열기 <span aria-hidden="true">↗</span></a>}
-          {repository && <a href={repository}>GitHub 코드 <span aria-hidden="true">↗</span></a>}
+          {demo && <a href={demo}>작업 페이지 열기</a>}
+          {repository && <a href={repository}>GitHub 코드</a>}
         </nav>
       )}
     </header>
     <div class="project-prose">
       <slot />
     </div>
-    {source && <p class="detail-source"><a href={source}>Framer 원본 프로젝트 <span aria-hidden="true">↗</span></a></p>}
+    {source && <p class="detail-source"><a href={source}>Framer 원본 프로젝트</a></p>}
   </article>
 </SiteLayout>

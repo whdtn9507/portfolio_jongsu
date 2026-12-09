@@ -3,6 +3,7 @@ layout: ../../layouts/ProjectLayout.astro
 title: 전자계약 업무 기준·가이드
 description: 자동 검색 결과에서 전자계약 수신건을 확인할 수 있도록 대조 조건과 예외를 정리했습니다.
 category: 샌드박스네트워크 · 법무팀 인턴
+period: 2026.08.24 — 2026.11.23
 group: ops
 source: https://jongsu.framer.website/work/e-contract
 ---

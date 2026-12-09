@@ -3,6 +3,7 @@ layout: ../../layouts/ProjectLayout.astro
 title: 경영지원봇 운영·품질 점검
 description: 사내 챗봇의 답변과 참고 문서를 함께 확인할 수 있도록 운영 점검 기준을 정리했습니다.
 category: 샌드박스네트워크 · 법무팀 인턴
+period: 2026.08.24 — 2026.11.23
 group: ops
 source: https://jongsu.framer.website/work/support-bot
 ---

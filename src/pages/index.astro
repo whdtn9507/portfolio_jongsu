@@ -87,19 +87,19 @@ const internshipCases = [
       <article>
         <h3>반응형 화면 구현</h3>
         <p>디자인 시안을 웹·모바일 화면으로 옮깁니다. 화면 폭에 맞춰 배치를 조정하고, 키보드 조작과 브라우저별 표시 차이를 확인합니다.</p>
-        <a href={project('lg-membership')}>앱 운영 사례 보기 <span aria-hidden="true">↗</span></a>
+        <a href={project('lg-membership')}>앱 운영 사례 보기</a>
       </article>
 
       <article>
         <h3>사용자 흐름과 UI 설계</h3>
         <p>사용자 조사와 사용성 테스트에서 막히는 지점을 찾고, 정보구조와 화면의 우선순위를 정리합니다. Figma 목업과 프로토타입으로 팀과 검토합니다.</p>
-        <a href={project('incheon-easy')}>여행 앱 UX/UI 개선 보기 <span aria-hidden="true">↗</span></a>
+        <a href={project('incheon-easy')}>여행 앱 UX/UI 개선 보기</a>
       </article>
 
       <article>
         <h3>업무 흐름과 확인 기준 정리</h3>
         <p>반복 질문, 대기 상태, 예외 상황을 살펴봅니다. 담당자가 어디서 무엇을 확인해야 하는지 설명 화면과 가이드로 정리합니다.</p>
-        <a href={project('support-bot')}>챗봇 운영 개선 사례 보기 <span aria-hidden="true">↗</span></a>
+        <a href={project('support-bot')}>챗봇 운영 개선 사례 보기</a>
       </article>
     </div>
   </section>
@@ -107,7 +107,7 @@ const internshipCases = [
   <section class="portfolio-section portfolio-work" id="projects" tabindex="-1" aria-labelledby="projects-title">
     <header class="portfolio-section-head" data-reveal>
       <h2 id="projects-title">프로젝트</h2>
-      <a class="portfolio-text-link" href={`${home}projects/`}>전체 프로젝트 보기 <span aria-hidden="true">→</span></a>
+      <a class="action-pill" href={`${home}projects/`}>전체 프로젝트 보기</a>
     </header>
     <div class="portfolio-work-columns" data-reveal>
       {workGroups.map((group) => (
@@ -122,7 +122,7 @@ const internshipCases = [
                     <h4>{item.title}</h4>
                     <p>{item.summary}</p>
                   </div>
-                  <span class="portfolio-link-arrow" aria-hidden="true">↗</span>
+                  <span class="portfolio-link-circle" aria-hidden="true"></span>
                 </a>
               </li>
             ))}
@@ -142,14 +142,14 @@ const internshipCases = [
 
     <div class="portfolio-career" data-reveal>
       <article class="portfolio-role">
-        <p class="portfolio-date">2026.08 — 현재</p>
+        <p class="portfolio-date"><time datetime="2026-08-24">2026.08.24</time> — <time datetime="2026-11-23">2026.11.23</time></p>
         <h3>샌드박스네트워크</h3>
         <p class="portfolio-role-name">법무팀 인턴</p>
         <p>경영지원봇의 반복 질문과 문서 참고 여부를 점검하고, 대기 상태 안내와 운영 점검 기준을 정리했습니다. 전자계약 수신건은 대조할 조건과 담당자가 확인해야 할 예외를 문서화했습니다.</p>
         <ul class="portfolio-case-list">
           {internshipCases.map((item) => (
             <li>
-              <a href={project(item.slug)}>{item.title} <span aria-hidden="true">↗</span></a>
+              <a href={project(item.slug)}>{item.title}</a>
               <p>{item.summary}</p>
             </li>
           ))}
@@ -194,14 +194,14 @@ const internshipCases = [
     </div>
     <div class="portfolio-contact-actions">
       <address class="portfolio-contact-email">
-        <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`}>
-          이메일로 채용 문의 <span aria-hidden="true">↗</span>
+        <a class="action-pill action-pill--primary" href={`mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`}>
+          이메일로 채용 문의
         </a>
         <span>{contactEmail}</span>
       </address>
       <nav aria-label="채용 참고 링크">
-        <a href="https://jongsu.framer.website/resume">이력서 보기 <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/whdtn9507">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://jongsu.framer.website/resume">이력서 보기</a>
+        <a href="https://github.com/whdtn9507">GitHub</a>
       </nav>
     </div>
   </section>
