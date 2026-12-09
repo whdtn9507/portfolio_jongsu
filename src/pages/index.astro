@@ -1,47 +1,210 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import WorkspaceHero from '../components/WorkspaceHero.astro';
+import '../styles/portfolio-content.css';
 
 const home = import.meta.env.BASE_URL;
-const introduction = 'PC와 모바일 화면을 구현하고, 브라우저마다 다르게 보이는 부분을 직접 확인하고 수정했습니다.';
+const project = (slug: string) => `${home}projects/${slug}/`;
+const description = '웹 퍼블리싱과 UX/UI 디자인을 하는 한종수입니다. 반응형 웹 구현부터 사용자 흐름과 모바일 화면 설계까지 작업 사례를 소개합니다.';
+
+const contactEmail = 'whdtn9506@naver.com';
+
+const workGroups = [
+  {
+    id: 'publishing',
+    title: '웹 퍼블리싱',
+    projects: [
+      {
+        slug: 'lg-membership',
+        title: 'LG전자 멤버십앱 4.0 운영',
+        type: '실무 · 앱 운영',
+        summary: '운영 앱의 신규·개선 화면과 이벤트·당첨자 발표 화면을 구현했습니다.',
+      },
+      {
+        slug: 'konkuk-glocal',
+        title: '건국대학교 글로컬캠퍼스',
+        type: '실무 · 홈페이지 재구축',
+        summary: 'PC·모바일 화면을 구현하고 Chrome·Safari·Edge에서 표시 차이를 점검했습니다.',
+      },
+      {
+        slug: 'animals',
+        title: 'ANIMALS',
+        type: '개인 · 반응형 개선',
+        summary: '동물 보호와 진로를 다룬 사이트의 모바일 메뉴와 탭·팝업 조작을 개선했습니다.',
+      },
+    ],
+  },
+  {
+    id: 'ux-design',
+    title: 'UX/UI 디자인',
+    projects: [
+      {
+        slug: 'moody',
+        title: 'MOODY',
+        type: '팀 · 모바일 앱',
+        summary: '기분에 따라 짧은 여행을 고르는 앱의 디자인 시스템과 상세 화면을 공동 설계했습니다.',
+      },
+      {
+        slug: 'incheon-easy',
+        title: '인천e지 UX/UI 개선',
+        type: '팀 · 관광 앱 개선안',
+        summary: '여행 추천을 발견하고 추천 장소를 패스에 담기까지의 화면 흐름을 공동 설계했습니다.',
+      },
+      {
+        slug: 'cheer-now',
+        title: '응원당장 · 야구 팬 스타터',
+        type: '팀 · 모바일 UX',
+        summary: '처음 온 팬이 응원가와 경기장 이용 정보를 찾도록 팀과 함께 메뉴와 화면을 구성했습니다.',
+      },
+    ],
+  },
+];
+
+const internshipCases = [
+  {
+    slug: 'support-bot',
+    title: '경영지원봇 운영·품질 점검',
+    summary: '반복 질문의 집계 기준을 정리하고, 대기 상태를 안내하는 문구를 제안했습니다.',
+  },
+  {
+    slug: 'e-contract',
+    title: '전자계약 업무 기준·가이드',
+    summary: '수신건을 대조하는 조건을 단계로 나누고, 확인이 어려운 경우의 처리 기준을 문서화했습니다.',
+  },
+];
 ---
 
-<SiteLayout title="HAN JONGSU | Portfolio 2027" description={introduction} workspaceHome>
+<SiteLayout title="한종수 | 웹 퍼블리싱 · UX/UI 디자인" description={description} workspaceHome>
   <WorkspaceHero />
 
-  <section class="experience split wrap workspace-intro" id="about" tabindex="-1" aria-labelledby="experience-title">
-    <h2 id="experience-title">퍼블리싱 실무 경험</h2>
-    <div>
-      <p>{introduction}</p>
-      <p>LG전자 멤버십 앱 운영과 건국대학교 글로컬캠퍼스 홈페이지 재구축 프로젝트에 참여했습니다.</p>
+  <section class="portfolio-section portfolio-capabilities" id="capabilities" tabindex="-1" aria-labelledby="capabilities-title">
+    <header class="portfolio-split-heading" data-reveal>
+      <h2 id="capabilities-title">할 수 있는 일</h2>
+      <p>사용자가 필요한 정보를 찾고 다음 행동을 선택할 수 있도록 화면의 순서를 정합니다. 구현 뒤에는 작은 화면과 키보드에서도 같은 흐름이 이어지는지 확인합니다.</p>
+    </header>
+
+    <div class="portfolio-capability-list" data-reveal>
+      <article>
+        <h3>반응형 화면 구현</h3>
+        <p>디자인 시안을 웹·모바일 화면으로 옮깁니다. 화면 폭에 맞춰 배치를 조정하고, 키보드 조작과 브라우저별 표시 차이를 확인합니다.</p>
+        <a href={project('lg-membership')}>앱 운영 사례 보기 <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article>
+        <h3>사용자 흐름과 UI 설계</h3>
+        <p>사용자 조사와 사용성 테스트에서 막히는 지점을 찾고, 정보구조와 화면의 우선순위를 정리합니다. Figma 목업과 프로토타입으로 팀과 검토합니다.</p>
+        <a href={project('incheon-easy')}>여행 앱 UX/UI 개선 보기 <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article>
+        <h3>업무 흐름과 확인 기준 정리</h3>
+        <p>반복 질문, 대기 상태, 예외 상황을 살펴봅니다. 담당자가 어디서 무엇을 확인해야 하는지 설명 화면과 가이드로 정리합니다.</p>
+        <a href={project('support-bot')}>챗봇 운영 개선 사례 보기 <span aria-hidden="true">↗</span></a>
+      </article>
     </div>
   </section>
 
-  <section class="projects wrap" id="projects" tabindex="-1" aria-labelledby="projects-title">
-    <h2 id="projects-title">대표 프로젝트</h2>
-    <ol class="project-list">
-      <li class="project-card split">
-        <p class="project-type">앱 운영</p>
-        <div>
-          <h3>LG전자 멤버십 앱 운영</h3>
-          <p class="project-summary">LG전자 멤버십 앱 운영 프로젝트에 참여했습니다.</p>
-        </div>
-      </li>
-      <li class="project-card project-card--linked split">
-        <p class="project-type">홈페이지 재구축</p>
-        <div>
-          <h3><a href={`${home}projects/konkuk-glocal/`}>건국대학교 글로컬캠퍼스 홈페이지 재구축</a></h3>
-          <p class="project-summary">PC·모바일 화면을 구현하고 브라우저별 표시 차이를 확인해 수정했습니다.</p>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
-      </li>
-      <li class="project-card split" id="moody" tabindex="-1">
-        <p class="project-type">팀 UX/UI 프로젝트</p>
-        <div>
-          <h3>MOODY</h3>
-          <p class="project-summary">팀원들과 함께 진행한 UX/UI 프로젝트입니다.</p>
-        </div>
-      </li>
-    </ol>
+  <section class="portfolio-section portfolio-work" id="projects" tabindex="-1" aria-labelledby="projects-title">
+    <header class="portfolio-section-head" data-reveal>
+      <h2 id="projects-title">프로젝트</h2>
+      <a class="portfolio-text-link" href={`${home}projects/`}>전체 프로젝트 보기 <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="portfolio-work-columns" data-reveal>
+      {workGroups.map((group) => (
+        <section class="portfolio-work-group" aria-labelledby={`home-${group.id}`}>
+          <h3 id={`home-${group.id}`}>{group.title}</h3>
+          <ul class="portfolio-work-list">
+            {group.projects.map((item) => (
+              <li id={item.slug === 'moody' ? 'moody' : undefined}>
+                <a class="portfolio-work-link" href={project(item.slug)}>
+                  <span class="portfolio-work-type">{item.type}</span>
+                  <div>
+                    <h4>{item.title}</h4>
+                    <p>{item.summary}</p>
+                  </div>
+                  <span class="portfolio-link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="portfolio-section portfolio-about" id="about" tabindex="-1" aria-labelledby="about-title">
+    <header data-reveal>
+      <h2 id="about-title">실무 경험</h2>
+      <p class="portfolio-section-summary">
+        약 3년간 웹과 모바일 화면을 구현하고 운영했습니다. UX/UI 팀 프로젝트에서는 사용자 조사와 화면 설계를, 인턴 업무에서는 담당자가 정보를 찾고 확인하는 과정의 개선을 경험했습니다.
+      </p>
+    </header>
+
+    <div class="portfolio-career" data-reveal>
+      <article class="portfolio-role">
+        <p class="portfolio-date">2026.08 — 현재</p>
+        <h3>샌드박스네트워크</h3>
+        <p class="portfolio-role-name">법무팀 인턴</p>
+        <p>경영지원봇의 반복 질문과 문서 참고 여부를 점검하고, 대기 상태 안내와 운영 점검 기준을 정리했습니다. 전자계약 수신건은 대조할 조건과 담당자가 확인해야 할 예외를 문서화했습니다.</p>
+        <ul class="portfolio-case-list">
+          {internshipCases.map((item) => (
+            <li>
+              <a href={project(item.slug)}>{item.title} <span aria-hidden="true">↗</span></a>
+              <p>{item.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="portfolio-role">
+        <p class="portfolio-date">2022.10 — 2025.07</p>
+        <h3>지엠솔루션</h3>
+        <p class="portfolio-role-name">MK팀 선임 · 웹 퍼블리셔</p>
+        <p>LG전자 멤버십앱 4.0 운영과 건국대학교 글로컬캠퍼스 홈페이지 재구축에 참여했습니다. HTML·CSS·JavaScript·jQuery를 사용해 화면을 구현하고, 반응형 레이아웃·접근성·브라우저별 표시를 검수했습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="portfolio-section portfolio-tools" id="tools" tabindex="-1" aria-labelledby="tools-title">
+    <header class="portfolio-split-heading" data-reveal>
+      <h2 id="tools-title">사용 도구</h2>
+      <p>화면을 설계할 때, 실제로 구현할 때, 팀이 결과를 확인할 때 사용한 도구입니다.</p>
+    </header>
+
+    <dl class="portfolio-tool-list" data-reveal>
+      <div>
+        <dt>웹 퍼블리싱</dt>
+        <dd><strong>HTML · CSS · JavaScript · jQuery · GitHub</strong><p>반응형 화면과 메뉴·탭·팝업 구현, 소스 변경 관리에 사용했습니다. Chrome·Safari·Edge에서 화면 차이를 검수했습니다.</p></dd>
+      </div>
+      <div>
+        <dt>UX/UI 디자인</dt>
+        <dd><strong>Figma · Photoshop · Illustrator</strong><p>Figma로 화면 흐름과 프로토타입, 팀 디자인 시스템을 작업했습니다. Photoshop과 Illustrator는 그래픽 작업과 이미지 제작에 사용했습니다.</p></dd>
+      </div>
+      <div>
+        <dt>업무 문서화와 운영 점검</dt>
+        <dd><strong>Notion · Google Drive · Google Sheets · Slack · Claude · Codex</strong><p>인턴 업무에서 문서 연동과 답변 로그를 점검하고, 업무 기준과 인수인계 가이드를 정리했습니다. AI 도구로 초안을 만든 뒤 원문과 운영 기준을 대조했습니다.</p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="portfolio-section portfolio-contact" id="contact" tabindex="-1" aria-labelledby="contact-title" data-reveal>
+    <div>
+      <h2 id="contact-title">채용 문의</h2>
+      <p>웹 퍼블리싱과 UX/UI 디자인 포지션에 관심이 있습니다. 채용 제안 시 회사와 포지션, 맡게 될 업무를 함께 알려주시면 확인하겠습니다.</p>
+    </div>
+    <div class="portfolio-contact-actions">
+      <address class="portfolio-contact-email">
+        <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`}>
+          이메일로 채용 문의 <span aria-hidden="true">↗</span>
+        </a>
+        <span>{contactEmail}</span>
+      </address>
+      <nav aria-label="채용 참고 링크">
+        <a href="https://jongsu.framer.website/resume">이력서 보기 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/whdtn9507">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </section>
 </SiteLayout>
+
+<script src="../scripts/portfolio-reveal.js"></script>

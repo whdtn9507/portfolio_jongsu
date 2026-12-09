@@ -1,64 +1,41 @@
 ---
 import '../styles/workspace-hero.css';
 
-const base = import.meta.env.BASE_URL;
-const assets = `${base}images/workspace/`;
+const assets = `${import.meta.env.BASE_URL}images/workspace/`;
 ---
 
 <section class="workspace-hero" aria-labelledby="workspace-title" data-workspace-hero>
-  <div class="workspace-layout">
-    <div class="workspace-copy">
-      <p class="workspace-kicker">JONGSU'S WORKSPACE</p>
-      <h1 id="workspace-title" lang="en">
-        <span class="workspace-name-line">HAN</span>
-        <span class="workspace-name-line">JONGSU<span class="workspace-period">.</span></span>
-      </h1>
-      <p class="workspace-role" lang="en">WEB PUBLISHER</p>
-      <p class="workspace-description" lang="en">Design · Code · Automation</p>
-    </div>
-
-    <div class="workspace-art" data-workspace-art>
-      <div class="workspace-frame">
-        <div class="workspace-stage" data-workspace-stage>
-          <img
-            class="workspace-image"
-            src={`${assets}studio-1440.webp`}
-            srcset={`${assets}studio-760.webp 760w, ${assets}studio-1440.webp 1440w`}
-            sizes="(max-width: 48rem) calc(100vw - 2.25rem), (max-width: 92rem) 58vw, 800px"
-            width="1440"
-            height="960"
-            alt="듀얼 모니터 앞에서 작업하는 남성 캐릭터와 책상, 프로젝트 메모 보드를 담은 클레이 스타일 작업 공간"
-            fetchpriority="high"
-          />
-          <div class="workspace-robot" aria-hidden="true">
-            <img src={`${assets}robot.webp`} width="320" height="451" alt="" decoding="async" />
-          </div>
-          <nav class="workspace-hotspots" aria-label="작업 공간에서 포트폴리오 탐색">
-            <a class="workspace-hotspot workspace-hotspot--about" href="#about">
-              <span class="workspace-marker" aria-hidden="true">↗</span>
-              <span class="workspace-tooltip">한종수 소개</span>
-            </a>
-            <a class="workspace-hotspot workspace-hotspot--code" href={`${base}projects/konkuk-glocal/`}>
-              <span class="workspace-marker" aria-hidden="true">↗</span>
-              <span class="workspace-tooltip">퍼블리싱 프로젝트</span>
-            </a>
-            <a class="workspace-hotspot workspace-hotspot--design" href="#moody">
-              <span class="workspace-marker" aria-hidden="true">↗</span>
-              <span class="workspace-tooltip">UX/UI 프로젝트 · MOODY</span>
-            </a>
-            <a class="workspace-hotspot workspace-hotspot--board" href="#projects">
-              <span class="workspace-marker" aria-hidden="true">↗</span>
-              <span class="workspace-tooltip">대표 프로젝트</span>
-            </a>
-          </nav>
-        </div>
-      </div>
+  <div class="workspace-copy">
+    <p class="workspace-kicker">웹 퍼블리싱 · UX/UI 디자인</p>
+    <h1 id="workspace-title" lang="en">
+      <span>HAN</span>
+      <span>JONGSU<span class="workspace-period">.</span></span>
+    </h1>
+    <p class="workspace-description">
+      사용자 흐름과 화면을 설계하고, PC와 모바일에서 동작하도록 웹으로 구현합니다.
+    </p>
+    <div class="workspace-actions">
+      <a href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      <a href="#about">경력 보기</a>
     </div>
   </div>
 
-  <a class="workspace-scroll" href="#about">
-    실무 경험 보기 <span aria-hidden="true">↓</span>
-  </a>
+  <figure class="workspace-art" data-workspace-art>
+    <div class="workspace-image-frame">
+      <img
+        class="workspace-image"
+        src={`${assets}studio-1440.webp`}
+        srcset={`${assets}studio-760.webp 760w, ${assets}studio-1440.webp 1440w`}
+        sizes="(max-width: 48rem) calc(100vw - 2.25rem), (max-width: 85rem) 54vw, 685px"
+        width="1440"
+        height="960"
+        alt="클레이 스타일로 표현한 작업 공간. 듀얼 모니터 앞의 작업자 옆에 책과 메모 보드가 있습니다."
+        fetchpriority="high"
+      />
+      <img class="workspace-robot" src={`${assets}robot.webp`} width="320" height="451" alt="" decoding="async" />
+      <p class="workspace-image-status" hidden>작업 공간 이미지를 불러오지 못했습니다.</p>
+    </div>
+  </figure>
 </section>
 
 <script src="../scripts/workspace-hero.js"></script>

@@ -2,7 +2,7 @@
 
 ## 한종수 웹 퍼블리셔 포트폴리오
 
-채용용 포트폴리오입니다. Astro로 홈과 건국대학교 글로컬캠퍼스 프로젝트 상세를 정적 HTML로 빌드합니다.
+채용용 포트폴리오입니다. Astro로 홈과 전체 프로젝트 목록과 열일곱 개의 프로젝트 상세를 정적 HTML로 빌드합니다.
 
 ## 로컬 실행
 
@@ -32,13 +32,22 @@ npm run preview
 | 공통 헤더와 푸터 | [`src/layouts/SiteLayout.astro`](src/layouts/SiteLayout.astro) |
 | 색, 글자, 간격, 반응형 스타일 | [`src/styles/site.css`](src/styles/site.css) |
 
+전체 프로젝트는 `src/pages/projects/index.astro`에서 상세 Markdown의 제목·설명·분야를 읽어 자동으로 구성합니다. 새 글의 `group` 값은 `web`, `ux`, `ops`, `design` 중에서 고릅니다.
+
 상세 페이지를 추가할 때는 기존 Markdown 파일을 `src/pages/projects/`에 새 이름으로 복사합니다. 상단의 `layout`은 그대로 두고 `title`, `description`, `##` 본문을 수정합니다. 파일명이 상세 주소의 마지막 경로가 됩니다. 공개할 상세 글이 준비되면 홈의 해당 프로젝트 제목에 링크를 연결합니다.
 
 Astro 파일의 내부 링크는 `import.meta.env.BASE_URL`에서 시작합니다. `public/images/`에 이미지가 있다면 Astro에서 `src={import.meta.env.BASE_URL + 'images/example.png'}`처럼 연결합니다. 상세 Markdown의 이미지는 글 옆에 두고 `![화면을 설명하는 대체 텍스트](./example.png)`처럼 상대 경로로 참조하면 Astro가 빌드 시 배포 경로를 적용합니다. [Astro 이미지 문서](https://docs.astro.build/en/guides/images/)
 
+## Framer에서 옮긴 콘텐츠
+
+- [홈](https://jongsu.framer.website/)과 [이력서](https://jongsu.framer.website/resume)를 바탕으로 실무 경력과 인턴 경험을 정리했습니다.
+- Framer 사이트맵에 공개된 프로젝트 17개를 Astro의 전체 프로젝트 목록에 반영했습니다. 각 글에는 원본 출처를 적었으며, 공개 데모와 소스가 있는 작업은 상세에서 바로 열 수 있습니다.
+- 건국대 메인 화면은 Framer에 게시된 사용자 제공 화면입니다. ANIMALS 이미지는 반응형 개선 검토본이고, MOODY 앱 목업은 4인 팀의 공동 산출물입니다. 이미지는 `src/assets/projects/`에 WebP로 보관합니다.
+- LG전자의 외부 제공 앱 스크린샷과 인턴 업무의 내부 화면은 현재 사이트에 포함하지 않았습니다. 환류 효과나 접근성 인증 등 원문에서 확인되지 않는 성과는 추가하지 않습니다.
+
 ## Hero 작업 공간 에셋
 
-작업 공간과 로봇은 첨부 이미지의 클레이 질감을 참고해 ImageGen으로 새로 제작했습니다. 코드 및 UI 화면은 연출 이미지입니다. HTML 링크의 위치는 `src/components/WorkspaceHero.astro`와 `src/styles/workspace-hero.css`에서 수정합니다.
+작업 공간과 로봇은 첨부 이미지의 클레이 질감을 참고해 ImageGen으로 새로 제작했습니다. 코드 및 UI 화면은 연출 이미지입니다. 홈 Hero에서 작업 공간과 로봇 WebP를 겹쳐 표시합니다. 건국대 공식 홈페이지 화면은 해당 프로젝트 상세에 있습니다.
 
 | 에셋 | 경로와 규격 | 용도 |
 | --- | --- | --- |
@@ -54,6 +63,12 @@ Astro 파일의 내부 링크는 `import.meta.env.BASE_URL`에서 시작합니�
 - 작업 공간: 아이보리 배경의 클레이 스타일 작업 공간, 남성 웹 퍼블리셔, 코드와 UI 디자인 듀얼 모니터, 네이비·오렌지 포인트.
 - 로봇: 네이비 화면과 오렌지 안테나를 가진 크림색 클레이 로봇, 투명 배경.
 
+## 경력 내용의 출처
+
+Notion의 `종수 | Career Portfolio`와 샌드박스네트워크 업무 기록을 바탕으로 경력과 역량을 정리했습니다. 인턴 사례에는 경영지원봇 운영 점검, 전자계약 수신·대조 흐름 분석과 가이드 작성 범위를 담았습니다. 사내 원본 링크·계약 정보·운영 수치는 공개 페이지에 포함하지 않습니다.
+
+홈의 채용 문의 이메일은 `src/pages/index.astro`의 `contactEmail`을 수정하면 됩니다. CONTACT는 메일 앱을 여는 링크를 사용합니다. 홈 섹션의 등장 애니메이션은 `src/scripts/portfolio-reveal.js`에서 관리합니다.
+
 ## GitHub Pages 설정
 
 1. 현재 설정은 `whdtn9507/portfolio_jongsu`와 예상 주소 `https://whdtn9507.github.io/portfolio_jongsu/`를 기준으로 합니다. 다른 저장소로 옮길 때는 `astro.config.mjs`의 `site`를 `https://<소유자>.github.io`, `base`를 `/<저장소명>/`에 맞춥니다.
@@ -65,6 +80,6 @@ Astro 파일의 내부 링크는 `import.meta.env.BASE_URL`에서 시작합니�
 ## 상세 글을 보강할 때 필요한 자료
 
 - 건국대학교 글로컬캠퍼스 홈페이지 재구축의 작업 기간, 맡았던 화면 목록과 범위, 실제 검수 브라우저와 표시 차이를 수정한 사례
-- 공개가 허용된 PC·모바일 스크린샷과 각 화면의 설명
+- 건국대 공식 메인 화면 외에 추가로 공개할 수 있는 실무 화면과 각 화면의 설명
 - 기술이나 성과를 추가할 경우 실제 사용 내역과 수치의 근거
-- 향후 LG전자 멤버십 앱 운영과 MOODY의 상세 글에 담을 담당 범위. MOODY는 본인이 맡은 일과 팀의 공동 작업을 구분할 수 있는 자료
+- LG전자 운영 화면 중 공개가 허용된 예시와 MOODY의 후속 사용자 검증 자료

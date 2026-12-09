@@ -1,0 +1,71 @@
+---
+import type { MarkdownInstance } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/portfolio-content.css';
+
+interface ProjectFrontmatter {
+  title: string;
+  description: string;
+  category: string;
+  group?: string;
+}
+
+const groups = [
+  { id: 'web', label: '웹 퍼블리싱' },
+  { id: 'ux', label: 'UX/UI 디자인' },
+  { id: 'ops', label: '업무 개선' },
+  { id: 'design', label: '그래픽 디자인' },
+  { id: 'other', label: '기타 작업' },
+];
+
+const knownGroups = new Set(groups.map((group) => group.id));
+const modules = import.meta.glob<MarkdownInstance<ProjectFrontmatter>>('./*.md', { eager: true });
+const projects = Object.entries(modules).map(([path, { frontmatter }]) => {
+  const group = frontmatter.group ?? 'other';
+  return {
+    ...frontmatter,
+    group: knownGroups.has(group) ? group : 'other',
+    href: `${import.meta.env.BASE_URL}projects/${path.slice(2, -3)}/`,
+  };
+}).sort((first, second) => {
+  const workFirst = Number(second.category.startsWith('실무')) - Number(first.category.startsWith('실무'));
+  return workFirst || first.title.localeCompare(second.title, 'ko');
+});
+
+const sections = groups.map((group) => ({
+  ...group,
+  projects: projects.filter((project) => project.group === group.id),
+})).filter((group) => group.projects.length);
+---
+
+<SiteLayout title="전체 프로젝트 | 한종수" description="한종수의 웹 퍼블리싱, UX/UI 디자인, 업무 개선, 그래픽 디자인 프로젝트를 분야별로 소개합니다.">
+  <div class="portfolio-archive">
+    <header class="portfolio-archive-header">
+      <h1>전체 프로젝트</h1>
+      <p>총 {projects.length}개 작업</p>
+      <nav class="portfolio-archive-nav" aria-label="프로젝트 분야 바로가기">
+        {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+      </nav>
+    </header>
+
+    {sections.map((section) => (
+      <section class="portfolio-archive-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`}>{section.label}</h2>
+        <ul class="portfolio-work-list">
+          {section.projects.map((project) => (
+            <li>
+              <a class="portfolio-work-link" href={project.href}>
+                <span class="portfolio-work-type">{project.category}</span>
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
+                <span class="portfolio-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

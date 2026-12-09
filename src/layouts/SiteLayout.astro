@@ -9,6 +9,7 @@ interface Props {
 
 const { title, description, workspaceHome = false } = Astro.props;
 const home = import.meta.env.BASE_URL;
+const projects = `${home}projects/`;
 ---
 
 <!doctype html>
@@ -17,7 +18,7 @@ const home = import.meta.env.BASE_URL;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={workspaceHome ? '#f5efe5' : '#f7f6f2'} />
+    <meta name="theme-color" content="#f5efe5" />
     <title>{title}</title>
   </head>
   <body class:list={{ "workspace-home": workspaceHome }}>
@@ -25,12 +26,14 @@ const home = import.meta.env.BASE_URL;
     <header class="site-header wrap">
       <a class="site-name" href={home} aria-current={Astro.url.pathname === home ? 'page' : undefined}>한종수</a>
       <nav aria-label="주 메뉴">
-        <a href={`${home}#projects`}>대표 프로젝트 <span aria-hidden="true">↗</span></a>
+        <a href={projects} aria-current={Astro.url.pathname === projects ? "page" : undefined}>프로젝트</a>
+        <a href={`${home}#about`}>실무 경험</a>
+        <a href={`${home}#contact`}>채용 문의</a>
       </nav>
     </header>
     <main class={workspaceHome ? undefined : "wrap"} id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer wrap">한종수 <span aria-hidden="true">·</span> 웹 퍼블리셔</footer>
+    <footer class="site-footer wrap">한종수 <span aria-hidden="true">/</span> 웹 퍼블리싱 · UX/UI 디자인</footer>
   </body>
 </html>
