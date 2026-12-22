@@ -8,6 +8,7 @@ const articles = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    status: z.string().optional(),
     category: z.string().optional(),
     period: z.string().optional(),
     demo: z.string().optional(),

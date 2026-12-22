@@ -147,6 +147,7 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
 .phones > img { width: auto; min-width: 0; max-width: calc(50% - 0.625rem); max-height: 30rem; }
 .phones-light { border: 1px solid var(--line); background: #fff; }
 .phones-gray { background: var(--panel); }
+.status { display: inline-block; margin-left: 0.375rem; padding: 0.125rem 0.5rem; border: 1px solid var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; vertical-align: 0.2em; }
 .case { margin-block: 1.125rem 0.375rem; }
 .case > div { padding-block: 0.75rem; border-top: 1px solid var(--line); }
 .case dt { font-size: 0.9375rem; font-weight: 700; }
