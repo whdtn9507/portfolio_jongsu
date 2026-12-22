@@ -2,7 +2,7 @@
 
 ## 한종수 웹 퍼블리셔 포트폴리오
 
-채용용 포트폴리오입니다. Astro로 홈과 전체 프로젝트 목록과 열일곱 개의 프로젝트 상세를 정적 HTML로 빌드합니다. WORKROOM 홈은 Hero와 인터랙티브 아카이브, 소개, 실무 경험, 문의로 구성됩니다.
+채용용 포트폴리오입니다. Astro로 홈과 프로젝트 상세 18개를 정적 HTML로 빌드합니다. 홈은 첫 화면, 소개, 실무 경력, 프로젝트, 교육·인턴, 채용 문의로 구성됩니다.
 
 ## 로컬 실행
 
@@ -26,48 +26,36 @@ npm run preview
 
 | 수정 대상 | 파일 |
 | --- | --- |
-| 홈 소개, 실무 경험, 대표 프로젝트 목록 | [`src/pages/index.astro`](src/pages/index.astro) |
-| 건국대학교 글로컬캠퍼스 프로젝트 글 | [`src/pages/projects/konkuk-glocal.md`](src/pages/projects/konkuk-glocal.md) |
-| 프로젝트 상세 공통 구조 | [`src/layouts/ProjectLayout.astro`](src/layouts/ProjectLayout.astro) |
-| 공통 헤더와 푸터 | [`src/layouts/SiteLayout.astro`](src/layouts/SiteLayout.astro) |
-| 공통 기본 스타일과 Workroom 본문·상세 스타일 | [`src/styles/site.css`](src/styles/site.css), [`src/styles/portfolio-content.css`](src/styles/portfolio-content.css) |
+| 홈 문구, 경력, 프로젝트, 교육, 자격증, 이메일 | [`src/pages/index.astro`](src/pages/index.astro) |
+| 첫 화면의 노트북·태블릿·휴대폰 화면 | [`src/components/DeviceShowcase.astro`](src/components/DeviceShowcase.astro) |
+| 프로젝트 상세 글 | [`src/content/projects/`](src/content/projects/) |
+| 상세 페이지 순서와 사용 기술 | [`src/data/projects.ts`](src/data/projects.ts) |
+| 상세 페이지 구조 | [`src/pages/projects/[slug].astro`](src/pages/projects/%5Bslug%5D.astro) |
+| 공통 헤더, 푸터, 공유 정보 | [`src/layouts/PageLayout.astro`](src/layouts/PageLayout.astro) |
+| 전체 스타일 | [`src/styles/main.css`](src/styles/main.css) |
 
-홈 아카이브, 전체 목록, 상세 페이지의 이전·다음 링크는 `src/data/workroom-projects.ts`에서 상세 Markdown의 정보를 읽어 구성합니다. 새 글의 `group` 값은 `web`, `ux`, `ops`, `design` 중에서 고릅니다.
+자격증은 `src/pages/index.astro`의 `certificates`에 `{ title: '자격증 이름', period: '2024.05' }` 형식으로 추가합니다. 비어 있으면 홈에 표시되지 않습니다.
 
-상세 페이지를 추가할 때는 기존 Markdown 파일을 `src/pages/projects/`에 새 이름으로 복사합니다. 상단의 `layout`은 그대로 두고 `title`, `description`, `##` 본문을 수정합니다. 파일명이 상세 주소의 마지막 경로가 됩니다. 공개할 상세 글이 준비되면 홈의 해당 프로젝트 제목에 링크를 연결합니다.
+상세 글을 추가할 때는 `src/content/projects/`의 Markdown 파일을 새 이름으로 복사해 `title`, `description`, `##` 본문을 수정합니다. 파일명이 상세 주소의 마지막 경로가 됩니다. 홈과 이전·다음 링크에 넣으려면 `src/data/projects.ts`와 `src/pages/index.astro`에도 추가합니다. 목록에 없는 글은 주소로만 열립니다.
 
-Astro 파일의 내부 링크는 `import.meta.env.BASE_URL`에서 시작합니다. `public/images/`에 이미지가 있다면 Astro에서 `src={import.meta.env.BASE_URL + 'images/example.png'}`처럼 연결합니다. 상세 Markdown의 이미지는 글 옆에 두고 `![화면을 설명하는 대체 텍스트](./example.png)`처럼 상대 경로로 참조하면 Astro가 빌드 시 배포 경로를 적용합니다. [Astro 이미지 문서](https://docs.astro.build/en/guides/images/)
+글에 넣는 이미지는 `src/assets/projects/`에 두고 `../../assets/projects/파일명.webp`로 연결합니다. 한 줄에 휴대폰 화면 두 장을 적으면 나란히 표시됩니다. 예전 목록 주소 `/projects/`는 홈의 프로젝트 섹션으로 이동합니다.
 
 ## Framer에서 옮긴 콘텐츠
 
 - [홈](https://jongsu.framer.website/)과 [이력서](https://jongsu.framer.website/resume)를 바탕으로 실무 경력과 인턴 경험을 정리했습니다.
-- Framer 사이트맵에 공개된 프로젝트 17개를 Astro의 전체 프로젝트 목록에 반영했습니다. 각 글에는 원본 출처를 적었으며, 공개 데모와 소스가 있는 작업은 상세에서 바로 열 수 있습니다.
+- Framer 사이트맵에 공개된 프로젝트 17개의 글을 옮겼고, 홈에는 대표 작업만 연결했습니다. 각 글의 `source`에 원본 주소를 적었으며, 공개 데모와 소스가 있는 작업은 상세에서 바로 열 수 있습니다.
 - 건국대 메인 화면은 Framer에 게시된 사용자 제공 화면입니다. ANIMALS 이미지는 반응형 개선 검토본이고, MOODY 앱 목업은 4인 팀의 공동 산출물입니다. 이미지는 `src/assets/projects/`에 WebP로 보관합니다.
-- LG전자 아카이브 이미지는 Framer 원본에 게시된 Uptodown 제공 공개 소개 화면입니다. 인턴 업무의 내부 화면은 사이트에 포함하지 않았습니다. 환류 효과나 접근성 인증 등 원문에서 확인되지 않는 성과는 추가하지 않습니다.
+- LG전자 이미지는 Framer 원본에 게시된 Uptodown 제공 공개 소개 화면입니다. 인턴 업무의 내부 화면은 사이트에 포함하지 않았습니다. 환류 효과나 접근성 인증 등 원문에서 확인되지 않는 성과는 추가하지 않습니다.
 
-## Hero 작업 공간 에셋
+## 이전 디자인
 
-작업 공간과 로봇은 첨부 이미지의 클레이 질감을 참고해 ImageGen으로 새로 제작했습니다. 코드 및 UI 화면은 연출 이미지입니다. 홈 Hero에서 작업 공간과 로봇 WebP를 겹쳐 표시합니다. 건국대 공식 홈페이지 화면은 아카이브와 프로젝트 상세에 있습니다.
-
-| 에셋 | 경로와 규격 | 용도 |
-| --- | --- | --- |
-| 작업 공간 | `public/images/workspace/studio-1440.webp` (1440×960), `studio-760.webp` (760×507) | 캐릭터, 듀얼 모니터, 책상, 의자, 키보드, 마우스, 책, 노트, 메모 보드와 식물 |
-| 로봇 | `public/images/workspace/robot.webp` (너비 320px, 알파 채널) | 작업 공간 위에서 별도의 깊이로 움직이는 층 |
-| 실시간 3D용 장면 | `public/models/workspace.glb` (향후 제작 경로) | 캐릭터, 듀얼 모니터, 책상과 의자, 입력 기기, 로봇, 책과 노트, 보드와 식물 |
-| 실시간 3D용 화면 텍스처 | `public/models/textures/code-screen.webp`, `design-screen.webp` (향후 제작 경로, 각 1024×512 권장) | HTML·CSS·JS 코드와 디자인 시안 |
-
-실시간 3D 단계에서는 glTF 2.0 GLB에 미터 단위를 적용하고, 클릭 대상 노드를 `character`, `monitor-code`, `monitor-design`, `memo-board`, `robot`으로 구분합니다. 모바일용 GLB는 파일 3MB 이내와 최대 1024px 텍스처를 목표로 합니다. 코드에는 GLB를 가리키는 요청이 없으며, WebP가 표시와 대체 화면을 담당합니다. AI 자동화 링크는 실제 소개 자료를 추가할 때 연결합니다.
-
-사용한 이미지 생성 프롬프트 요약
-
-- 작업 공간: 아이보리 배경의 클레이 스타일 작업 공간, 남성 웹 퍼블리셔, 코드와 UI 디자인 듀얼 모니터, 네이비·오렌지 포인트.
-- 로봇: 네이비 화면과 오렌지 안테나를 가진 크림색 클레이 로봇, 투명 배경.
+WORKROOM 디자인에서 쓰던 파일(`SiteLayout`, `ProjectLayout`, `WorkspaceHero`, `WorkroomArchive`, `public/images/workspace/` 등)은 저장소에 남아 있지만 지금 페이지에서는 사용하지 않습니다.
 
 ## 경력 내용의 출처
 
 Notion의 `종수 | Career Portfolio`와 샌드박스네트워크 업무 기록을 바탕으로 경력과 역량을 정리했습니다. 인턴 사례에는 경영지원봇 운영 점검, 전자계약 수신·대조 흐름 분석과 가이드 작성 범위를 담았습니다. 사내 원본 링크·계약 정보·운영 수치는 공개 페이지에 포함하지 않습니다.
 
-홈의 채용 문의 이메일은 `src/pages/index.astro`의 `contactEmail`을 수정하면 됩니다. CONTACT는 메일 앱을 여는 링크를 사용합니다. 아카이브 필터·미리보기, 섹션 내비게이션, 상세 이미지의 등장 효과는 `src/scripts/portfolio-reveal.js`에서 관리합니다. 미리보기 이미지는 `src/components/WorkroomArchive.astro`에 실제 작업 화면을 등록합니다. 응원당장, NIKE 상품 상세 UI, 불꽃파이터즈, 경영지원봇, 전자계약에는 주제를 표현한 생성 이미지(WebP)를 사용하며 아카이브에 예시 이미지로 표시합니다.
+홈의 채용 문의 이메일은 `src/pages/index.astro`의 `contactEmail`을 수정하면 됩니다. 링크를 공유할 때 보이는 이미지는 `src/data/project-previews.ts`에 등록하며, 등록하지 않은 페이지는 `public/images/share-default.jpg`를 사용합니다.
 
 ## GitHub Pages 설정
 

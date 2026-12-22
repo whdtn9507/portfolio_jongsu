@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: 불꽃파이터즈
 description: 홈·선수단·경기 일정·소식·팬 안내의 정보 구조를 다시 잡고 있는 야구 팬 사이트입니다.
 category: 개인 · 웹 퍼블리싱 · 작업 중

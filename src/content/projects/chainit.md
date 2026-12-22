@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: CHAINIT
 description: 콘텐츠와 브랜드 소개를 배치하고 HTML·CSS로 화면을 구현한 개인 작업입니다.
 category: 개인 · 웹 퍼블리싱
@@ -8,6 +7,8 @@ source: https://jongsu.framer.website/work/chainit
 demo: https://whdtn9507.github.io/port/07/index.html
 repository: https://github.com/whdtn9507/port/tree/main/07
 ---
+
+![CHAINIT 브랜드 소개 페이지 상단 화면](../../assets/projects/chainit.webp)
 
 ## 작업 범위
 

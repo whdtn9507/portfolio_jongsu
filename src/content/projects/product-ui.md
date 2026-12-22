@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: NIKE 상품 상세 UI
 description: 색을 선택하면 상품 이미지와 배경이 바뀌고, 고른 사이즈가 표시되는 상품 상세 페이지입니다.
 category: 개인 · 상품 인터랙션
@@ -8,6 +7,8 @@ source: https://jongsu.framer.website/work/product-ui
 demo: https://whdtn9507.github.io/port/05%28%EC%8B%A0%EB%B0%9C%ED%8E%98%EC%9D%B4%EC%A7%80%29/index2.html
 repository: https://github.com/whdtn9507/port/tree/main/05%28%EC%8B%A0%EB%B0%9C%ED%8E%98%EC%9D%B4%EC%A7%80%29
 ---
+
+![NIKE 상품 이미지와 색상·사이즈 선택 요소가 있는 상품 상세 화면](../../assets/projects/product-ui.webp)
 
 ## 상품 옵션 조작
 

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: BVB History
 description: 축구 구단의 역사를 주제로 기획부터 화면 디자인, HTML·CSS 구현까지 진행한 개인 웹사이트입니다.
 category: 개인 · 웹 퍼블리싱
@@ -8,6 +7,8 @@ source: https://jongsu.framer.website/work/bvb-history
 demo: https://whdtn9507.github.io/port/01%28history%29/index.html
 repository: https://github.com/whdtn9507/port/tree/main/01%28history%29
 ---
+
+![BVB History 홈페이지 상단과 연표 화면](../../assets/projects/bvb-history.webp)
 
 ## 작업 범위
 

@@ -1,6 +1,8 @@
 ---
 import SiteLayout from './SiteLayout.astro';
+import { getImage } from 'astro:assets';
 import { getProjects } from '../data/workroom-projects';
+import { previews } from '../data/project-previews';
 
 const projects = getProjects();
 
@@ -22,9 +24,20 @@ const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1);
 const current = projects.findIndex((project) => project.slug === slug);
 const previous = current > 0 ? projects[current - 1] : undefined;
 const next = current >= 0 ? projects[current + 1] : undefined;
+const preview = slug ? previews[slug] : undefined;
+// 생성한 예시 이미지는 공유 썸네일로 쓰지 않고 기본 이미지를 사용합니다.
+const share = preview && !preview.example
+  ? await getImage({ src: preview.image, width: Math.min(preview.image.width, 1200), format: 'jpg' })
+  : undefined;
+const shareImage = share && {
+  src: share.src,
+  width: Number(share.attributes.width),
+  height: Number(share.attributes.height),
+  alt: preview!.alt,
+};
 ---
 
-<SiteLayout title={`${title} | 한종수`} description={description}>
+<SiteLayout title={`${title} | 한종수`} description={description} shareImage={shareImage}>
   <article class="workroom-grid workroom-detail">
     <header class="workroom-detail-header">
       <a class="workroom-link" href={directory}>전체 프로젝트</a>

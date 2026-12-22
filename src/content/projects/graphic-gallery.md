@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: Photoshop 작업 갤러리
 description: Photoshop 그래픽 작업을 한 페이지에 모아 개별 이미지를 살펴볼 수 있도록 만든 갤러리입니다.
 category: 개인 · 그래픽 디자인

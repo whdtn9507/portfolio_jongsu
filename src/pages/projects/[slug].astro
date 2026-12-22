@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import { home, listedProjects, projectUrl, sections } from '../../data/projects';
+import { previews } from '../../data/project-previews';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const listed = listedProjects.map((entry) => {
+    const article = articles.find(({ id }) => id === entry.slug);
+    if (!article) throw new Error(`상세 글을 찾을 수 없습니다: ${entry.slug}`);
+    return { ...entry, article };
+  });
+  // 홈 목록에 없는 글도 기존 주소로 열리게 하고, 이전·다음 링크는 넣지 않습니다.
+  const unlisted = articles
+    .filter(({ id }) => !listedProjects.some(({ slug }) => slug === id))
+    .map((article) => ({ slug: article.id, section: 'projects' as const, skills: undefined, article }));
+  return [
+    ...listed.map((project, index) => ({
+      params: { slug: project.slug },
+      props: { project, previous: listed[index - 1], next: listed[index + 1] },
+    })),
+    ...unlisted.map((project) => ({
+      params: { slug: project.slug },
+      props: { project, previous: undefined, next: undefined },
+    })),
+  ];
+}
+
+const { project, previous, next } = Astro.props;
+const { title, description, category, period, demo, repository } = project.article.data;
+const { Content } = await render(project.article);
+const facts = [
+  { label: '구분', value: category?.replaceAll(' · ', ', ') },
+  { label: '기간', value: period?.replace(' — ', '–') },
+  { label: '기술', value: project.skills },
+].filter((fact) => fact.value);
+
+// 생성한 예시 이미지는 공유 썸네일로 쓰지 않고 기본 이미지를 사용합니다.
+const preview = previews[project.slug];
+const share = preview && !preview.example
+  ? await getImage({ src: preview.image, width: Math.min(preview.image.width, 1200), format: 'jpg' })
+  : undefined;
+const shareImage = share && {
+  src: share.src,
+  width: Number(share.attributes.width),
+  height: Number(share.attributes.height),
+  alt: preview.alt,
+};
+---
+
+<PageLayout title={`${title} | 한종수`} description={description} navBase={home} shareImage={shareImage}>
+  <article class={`detail detail-${project.slug}`}>
+    <header class="detail-header">
+      <a class="link" href={`${home}#${project.section}`}>{sections[project.section]} 목록</a>
+      <h1>{title}</h1>
+      <p class="detail-lead">{description}</p>
+      <dl class="facts">
+        {facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+      </dl>
+      {(demo || repository) && (
+        <div class="links">
+          {demo && <a class="link link-strong" href={demo}>사이트 열기</a>}
+          {repository && <a class="link link-strong" href={repository}>GitHub 코드</a>}
+        </div>
+      )}
+    </header>
+    <ArticleBody><Content /></ArticleBody>
+  </article>
+  {(previous || next) && <nav class="pager" aria-label="다른 작업">
+    {previous && <a href={projectUrl(previous.slug)} rel="prev"><span>이전</span>{previous.article.data.title}</a>}
+    {next && <a class="pager-next" href={projectUrl(next.slug)} rel="next"><span>다음</span>{next.article.data.title}</a>}
+  </nav>}
+</PageLayout>

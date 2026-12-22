@@ -1,0 +1,76 @@
+---
+// 노트북·태블릿·모바일에 서로 다른 프로젝트 화면을 보여주는 SVG 그림입니다.
+// 화면을 바꾸면 아래 aria-label과 pages/index.astro의 설명 문구도 함께 고쳐주세요.
+import { getImage } from 'astro:assets';
+import laptop from '../assets/home/konkuk-laptop.webp';
+import tablet from '../assets/home/animals-tablet.webp';
+import mobile from '../assets/home/fc-insight-mobile.webp';
+
+const [laptopShot, tabletShot, mobileShot] = await Promise.all([
+  getImage({ src: laptop, width: 1080, format: 'webp' }),
+  getImage({ src: tablet, width: 560, format: 'webp' }),
+  getImage({ src: mobile, width: 260, format: 'webp' }),
+]);
+// 바닥 반사는 기기보다 먼저 그리고, 앞쪽 기기의 반사와 겹치지 않도록 가로 범위(x, width)를 나눕니다.
+const reflections = [
+  { id: 'device-laptop', base: 306.5, x: 273, width: 407 },
+  { id: 'device-tablet', base: 322, x: 40, width: 153 },
+  { id: 'device-mobile', base: 342, x: 180, width: 106 },
+];
+---
+
+<svg class="devices" viewBox="56 46 592 342" role="img" aria-label="노트북의 건국대학교 글로컬캠퍼스 홈페이지, 태블릿의 ANIMALS 웹사이트, 모바일의 FC INSIGHT 웹 앱 화면">
+  <defs>
+    <linearGradient id="device-metal" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#e9e9ea" /><stop offset=".45" stop-color="#b9babd" /><stop offset="1" stop-color="#7d7e82" />
+    </linearGradient>
+    <linearGradient id="device-edge" x1="0" x2="1">
+      <stop stop-color="#55575b" /><stop offset=".5" stop-color="#2a2b2e" /><stop offset="1" stop-color="#55575b" />
+    </linearGradient>
+    <filter id="device-shadow" x="-20%" y="-10%" width="140%" height="125%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity=".3" />
+    </filter>
+    <clipPath id="screen-laptop"><rect x="250.5" y="61" width="336" height="227" rx="1.5" /></clipPath>
+    <clipPath id="screen-tablet"><rect x="67" y="92" width="171" height="219" rx="2" /></clipPath>
+    <clipPath id="screen-mobile"><rect x="195.5" y="169.5" width="75" height="169" rx="10" /></clipPath>
+    {reflections.map(({ id, base, x, width }) => (
+      <Fragment>
+        <linearGradient id={`${id}-fade`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={base} y2={base + 44}>
+          <stop stop-color="#fff" stop-opacity=".2" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <clipPath id={`${id}-clip`}><rect x={x} y={base} width={width} height="44" /></clipPath>
+        <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="40" y={base} width="640" height="60">
+          <rect x="40" y={base} width="640" height="46" fill={`url(#${id}-fade)`} />
+        </mask>
+      </Fragment>
+    ))}
+  </defs>
+
+  {reflections.map(({ id, base }) => (
+    <g clip-path={`url(#${id}-clip)`}><g mask={`url(#${id}-mask)`}><use href={`#${id}`} transform={`matrix(1 0 0 -1 0 ${base * 2})`} /></g></g>
+  ))}
+
+  <g id="device-laptop">
+    <rect x="245" y="51" width="347" height="247" rx="9" fill="url(#device-edge)" />
+    <rect x="246.2" y="52.2" width="344.6" height="246" rx="8" fill="#0d0d0e" />
+    <circle cx="418.5" cy="56.6" r="1.1" fill="#33405c" />
+    <image href={laptopShot.src} x="250.5" y="61" width="336" height="227" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-laptop)" />
+    <path d="M193 297h452v3q-1 5-14 6.5H207q-13-1.5-14-6.5z" fill="url(#device-metal)" />
+    <path d="M383 297h71q-1 4.5-6 4.5h-59q-5 0-6-4.5z" fill="#8e8f93" />
+  </g>
+  <g id="device-tablet" filter="url(#device-shadow)">
+    <rect x="60" y="82" width="185" height="240" rx="11" fill="url(#device-edge)" />
+    <rect x="61.3" y="83.3" width="182.4" height="237.4" rx="10" fill="#0d0d0e" />
+    <circle cx="152.5" cy="87.6" r="1.3" fill="#33405c" />
+    <image href={tabletShot.src} x="67" y="92" width="171" height="219" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-tablet)" />
+  </g>
+  <g id="device-mobile" filter="url(#device-shadow)">
+    <rect x="192" y="166" width="82" height="176" rx="11" fill="url(#device-edge)" />
+    <rect x="193.2" y="167.2" width="79.6" height="173.6" rx="10" fill="#0d0d0e" />
+    <g clip-path="url(#screen-mobile)">
+      <rect x="195.5" y="169.5" width="75" height="169" fill="#101715" />
+      <image href={mobileShot.src} x="195.5" y="176.5" width="75" height="162" preserveAspectRatio="xMidYMin slice" />
+    </g>
+    <circle cx="233" cy="174.2" r="1.8" fill="#000" />
+  </g>
+</svg>

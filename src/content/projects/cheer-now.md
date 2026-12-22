@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: 응원당장 · 야구 팬 스타터
 description: 처음 야구장을 찾은 팬이 응원가와 경기장 이용 정보를 쉽게 찾도록 모바일 화면과 정보 구조를 설계했습니다.
 category: 팀 · UX/UI 디자인

@@ -1,0 +1,14 @@
+---
+// 상세 글을 소제목별로 나눠 왼쪽 제목, 오른쪽 본문으로 배치합니다.
+import { splitArticle } from '../data/article';
+
+const { intro, parts } = splitArticle(await Astro.slots.render('default'));
+---
+
+{intro && <div class="prose detail-intro" set:html={intro} />}
+{parts.map((part) => (
+  <section class="split detail-section">
+    <Fragment set:html={part.heading} />
+    <div class="prose" set:html={part.body} />
+  </section>
+))}

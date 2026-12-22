@@ -1,0 +1,15 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { home } from '../data/projects';
+---
+
+<PageLayout title="페이지를 찾을 수 없습니다 | 한종수" description="요청한 페이지를 찾을 수 없습니다." navBase={home} noindex>
+  <div class="detail-header">
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p class="detail-lead">주소가 바뀌었거나 삭제된 페이지입니다. 아래 링크에서 다시 찾아보세요.</p>
+    <div class="links">
+      <a class="link link-strong" href={home}>홈으로</a>
+      <a class="link link-strong" href={`${home}#projects`}>프로젝트 보기</a>
+    </div>
+  </div>
+</PageLayout>

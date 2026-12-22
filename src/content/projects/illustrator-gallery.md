@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: Illustrator 작업 갤러리
 description: Illustrator로 만든 그래픽을 웹에서 연속으로 살펴볼 수 있도록 정리한 개인 갤러리입니다.
 category: 개인 · 그래픽 디자인

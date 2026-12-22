@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: LG전자 멤버십앱 4.0 운영
 description: 운영 중인 멤버십 앱의 신규·개선 화면과 이벤트·당첨자 발표 화면을 퍼블리싱했습니다.
 category: 실무 · 앱 운영
@@ -7,6 +6,10 @@ group: web
 period: 2022.10 — 2024.07
 source: https://jongsu.framer.website/work/lg-membership
 ---
+
+![LG전자 멤버십 앱의 공개 소개 이미지](../../assets/projects/lg-membership.webp)
+
+*위 이미지는 Uptodown에 공개된 앱 소개 이미지이며, 직접 제작한 화면이 아닙니다.*
 
 ## 내가 맡은 일
 

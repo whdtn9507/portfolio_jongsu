@@ -1,0 +1,269 @@
+:root {
+  color-scheme: light;
+  --bg: #fafaf8;
+  --ink: #111;
+  --muted: #5c5c58;
+  --line: #deded9;
+  --panel: #ecece8;
+  --point: #ff4f1f;
+  --gap: 2rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-padding-top: 4rem; }
+
+body {
+  color: var(--ink);
+  background: var(--bg);
+  font: 400 1.0625rem/1.7 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+address { font-style: normal; }
+a { color: inherit; text-underline-offset: 0.2em; }
+main:focus { outline: none; }
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h2 { font-size: 2.125rem; line-height: 1.3; letter-spacing: -0.035em; }
+h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
+
+.page { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+.muted { color: var(--muted); }
+.meta { color: var(--muted); font-size: 0.9375rem; }
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 1.25rem;
+  padding: 0.625rem 1rem;
+  color: #fff;
+  background: var(--ink);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.link:hover, .site-header nav a:hover { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; }
+.link-strong { font-size: 1rem; font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); }
+.section { padding-block: 4rem 5rem; border-top: 1px solid var(--line); }
+
+/* 헤더 */
+.site-header {
+  /* 큰 제목의 왼쪽 끝이 메뉴 옆으로 비치지 않게 배경만 조금 넓힙니다. */
+  box-shadow: -1.25rem 0 var(--bg), 1.25rem 0 var(--bg);
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.site-header nav a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.site-name { font-size: 1.25rem; font-weight: 700; }
+.site-header nav { display: flex; gap: 1.75rem; font-size: 0.9375rem; }
+
+/* 첫 화면 */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--gap);
+  padding-block: 4.5rem 5rem;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 2.75rem; }
+.hero h1 {
+  margin-left: -0.04em;
+  font-size: clamp(4rem, 9.6vw, 8.625rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.hero h1 span { color: var(--point); }
+.hero-copy p { max-width: 25em; font-size: 1.25rem; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: 1.75rem;
+  background: var(--point);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { color: #fff; background: var(--ink); }
+.hero-devices { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; }
+.devices { display: block; width: 100%; height: auto; }
+.hero-devices figcaption { color: var(--muted); font-size: 0.875rem; text-align: right; }
+
+/* 소개 */
+.lead { max-width: 24em; margin-bottom: 1rem; text-wrap: balance; font-size: 1.8125rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.035em; }
+.about-text { max-width: 39em; color: var(--muted); }
+.skills {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: var(--gap);
+  margin-top: 2rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+.skills dt { font-weight: 700; }
+.skills dd { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+
+/* 경력 */
+.job { margin-top: 2.5rem; }
+.company { margin-bottom: 0.375rem; font-size: 1.6875rem; }
+.job-works { display: grid; gap: 2.25rem; }
+.points { max-width: 41em; margin-block: 0.875rem 0.375rem; }
+.points li { position: relative; padding-left: 1.125rem; }
+.points li + li { margin-top: 0.3125rem; }
+.points li::before { position: absolute; top: 0.78em; left: 0; width: 7px; height: 2px; background: var(--ink); content: ''; }
+
+/* 프로젝트 */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: var(--gap);
+  margin-top: 2.25rem;
+}
+.project + .project { margin-top: 4rem; }
+.project-media > img { width: 100%; }
+.phones { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 2rem; }
+.phones > img { width: auto; min-width: 0; max-width: calc(50% - 0.625rem); max-height: 30rem; }
+.phones-light { border: 1px solid var(--line); background: #fff; }
+.phones-gray { background: var(--panel); }
+.case { margin-block: 1.125rem 0.375rem; }
+.case > div { padding-block: 0.75rem; border-top: 1px solid var(--line); }
+.case dt { font-size: 0.9375rem; font-weight: 700; }
+.case dd { font-size: 1rem; line-height: 1.65; }
+
+/* 교육·인턴·자격증 */
+.record { padding-block: 1.375rem; border-top: 1px solid var(--line); }
+h2 + .record { margin-top: 1.75rem; }
+.record h3 { font-size: 1.3125rem; }
+.record h4 { font-size: 1.125rem; line-height: 1.6; letter-spacing: -0.02em; }
+.record li { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: 1.5rem; }
+.record li + li { margin-top: 1.125rem; }
+.record li p { max-width: 36em; font-size: 1rem; }
+.record .period { color: var(--muted); font-size: 0.9375rem; line-height: 1.9; text-align: right; }
+
+/* 문의·푸터 */
+.email {
+  display: inline-block;
+  margin-block: 1.125rem 0.625rem;
+  padding-block: 0.375rem;
+  font-size: clamp(1.625rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+  text-decoration-color: var(--point);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem 1.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 3rem 3.5rem; }
+  .hero h1 { font-size: min((100vw - 2.5rem) / 4.2, 9rem); white-space: nowrap; }
+}
+
+@media (max-width: 50rem) {
+  :root { --gap: 1.25rem; }
+  body { font-size: 1rem; }
+  h2 { font-size: 1.6875rem; }
+  h3, h4 { font-size: 1.3125rem; }
+  .section { padding-block: 2.75rem 3.25rem; }
+  .split, .project, .skills { grid-template-columns: minmax(0, 1fr); }
+  .site-header { min-height: 4rem; }
+  .site-header nav { gap: 0.8125rem; font-size: 0.875rem; }
+  .hero { gap: 2rem; padding-block: 2.25rem 2.75rem; }
+  .hero-copy { gap: 1.5rem; }
+  .hero-copy p { font-size: 1.0625rem; }
+  .hero-devices figcaption { font-size: 0.8125rem; text-align: left; }
+  .lead { font-size: 1.4375rem; }
+  .skills { gap: 0.875rem; margin-top: 1.5rem; }
+  .job { margin-top: 1.75rem; }
+  .project + .project { margin-top: 3rem; }
+  .phones { gap: 0.75rem; padding: 1.25rem; }
+  .phones > img { max-width: calc(50% - 0.375rem); }
+  .record li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .record .period { order: -1; line-height: 1.6; text-align: left; }
+}
+
+@media (max-width: 23rem) {
+  .site-header { flex-wrap: wrap; padding-block: 0.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 다른 페이지에서 #섹션으로 들어올 때는 바로 이동해야 하므로, 같은 페이지 안에서 누를 때만 적용합니다. */
+  html[data-smooth] { scroll-behavior: smooth; }
+}
+
+/* 상세 페이지 */
+.detail-header { padding-block: 2.5rem 3rem; }
+.detail-header h1 { max-width: 16em; margin-top: 1rem; font-size: clamp(2.125rem, 5.4vw, 4.25rem); line-height: 1.15; letter-spacing: -0.045em; text-wrap: balance; }
+.detail-lead { max-width: 34em; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.65; }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block: 2rem 0.75rem; padding-top: 1.125rem; border-top: 1px solid var(--line); }
+.facts dt { font-size: 0.9375rem; font-weight: 700; }
+.facts dd { color: var(--muted); font-size: 1rem; }
+.detail-intro { padding-bottom: 3rem; }
+.detail-section { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); }
+.detail-section h2 { font-size: 1.5rem; line-height: 1.4; }
+.prose > * + * { margin-top: 1.25rem; }
+.prose p, .prose ul { max-width: 41em; }
+.prose li { position: relative; padding-left: 1.125rem; }
+.prose li + li { margin-top: 0.5rem; }
+.prose li::before { position: absolute; top: 0.78em; left: 0; width: 7px; height: 2px; background: var(--ink); content: ''; }
+.prose em { color: var(--muted); font-size: 0.9375rem; font-style: normal; }
+.shots { display: flex; align-items: flex-start; gap: 1.25rem; }
+.shots > div { min-width: 0; }
+.shots img { width: 100%; }
+.shots-phones { justify-content: center; padding: 2rem; border: 1px solid var(--line); background: #fff; }
+.shots-phones > div { max-width: 15rem; }
+.detail-incheon-easy .shots-phones { border: 0; background: var(--panel); }
+.detail-moody .shots-phones > div, .detail-incheon-easy .shots-phones > div { max-width: 17rem; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
+.pager a { font-size: 1.1875rem; font-weight: 700; line-height: 1.45; text-decoration: none; }
+.pager a:hover { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; }
+.pager span { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
+.pager-next { grid-column: 2; text-align: right; }
+
+@media (max-width: 50rem) {
+  .detail-header { padding-block: 1.5rem 2rem; }
+  .detail-header h1 { margin-top: 0.5rem; }
+  .detail-lead { font-size: 1.0625rem; }
+  .facts { flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .detail-intro { padding-bottom: 2rem; }
+  .detail-section { gap: 0.75rem; padding-block: 1.75rem 2.25rem; }
+  .detail-section h2 { font-size: 1.3125rem; }
+  .shots { gap: 0.75rem; }
+  .shots-phones { padding: 1rem; }
+  .shots-mixed { flex-direction: column; align-items: center; }
+  .shots-mixed > div { flex: none !important; width: 100%; }
+  .shots-mixed > div:has(img[height='1150']) { width: 60%; }
+  .pager a { font-size: 1rem; }
+}

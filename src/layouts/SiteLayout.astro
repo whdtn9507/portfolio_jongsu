@@ -6,13 +6,26 @@ interface Props {
   title: string;
   description: string;
   workspaceHome?: boolean;
+  noindex?: boolean;
+  shareImage?: { src: string; width: number; height: number; alt: string };
 }
 
-const { title, description, workspaceHome = false } = Astro.props;
 const home = import.meta.env.BASE_URL;
+const {
+  title,
+  description,
+  workspaceHome = false,
+  noindex = false,
+  shareImage = {
+    src: `${home}images/share-default.jpg`,
+    width: 1200,
+    height: 630,
+    alt: '듀얼 모니터가 놓인 클레이 스타일의 작업 공간',
+  },
+} = Astro.props;
 const projects = `${home}projects/`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const shareImage = new URL(`${home}images/workspace/studio-1440.webp`, Astro.site);
+const shareUrl = new URL(shareImage.src, Astro.site);
 ---
 
 <!doctype html>
@@ -22,13 +35,21 @@ const shareImage = new URL(`${home}images/workspace/studio-1440.webp`, Astro.sit
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5efe5" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={`${home}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${home}favicon-48.png`} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={`${home}apple-touch-icon.png`} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={shareImage} />
+    <meta property="og:site_name" content="한종수 포트폴리오" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareUrl} />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:alt" content={shareImage.alt} />
+    <meta name="twitter:card" content={shareImage.width > shareImage.height ? 'summary_large_image' : 'summary'} />
     <title>{title}</title>
   </head>
   <body id="top" class:list={{ "workspace-home": workspaceHome }}>

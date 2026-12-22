@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/ProjectLayout.astro
 title: MARVEL 콘텐츠 웹사이트
 description: 직접 기획·디자인한 콘텐츠 사이트에서 다섯 페이지의 반응형 레이아웃과 인터랙션을 개선했습니다.
 category: 개인 · 웹 퍼블리싱
@@ -10,6 +9,8 @@ source: https://jongsu.framer.website/work/marvel
 ## 고정 폭 포스터 그리드 개선
 
 홈, 코믹, 영화 포스터, TV, 공개 예정 콘텐츠로 구성한 개인 프로젝트입니다. 포스터 열과 바깥 여백이 고정되어 작은 화면에서 콘텐츠가 밀리던 문제를 CSS Grid로 수정했습니다. 화면 폭에 따라 포스터를 5·4·3·2열로 배치하면서 이미지 비율을 유지했습니다.
+
+![MARVEL 콘텐츠 사이트의 영화 포스터 목록 화면](../../assets/projects/marvel.webp)
 
 ## 메뉴와 영상 팝업 조작
 
