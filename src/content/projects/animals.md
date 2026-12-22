@@ -20,4 +20,4 @@ source: https://jongsu.framer.website/work/animals
 
 고친 화면을 공개 중인 웹사이트에 반영했습니다. 무엇을 어떻게 바꿨는지는 GitHub에서 볼 수 있습니다.
 
-[웹사이트 보기](https://whdtn9507.github.io/port/08/) · [개선 코드 보기](https://github.com/whdtn9507/port/pull/3)
+[웹사이트 보기](https://whdtn9507.github.io/port/08/) · [반응형 개선 코드](https://github.com/whdtn9507/port/pull/3) · [카드·가독성 개선 코드](https://github.com/whdtn9507/port/commit/9f5d3a23aaa2a488585807b15e9977fe4ce7f990)
