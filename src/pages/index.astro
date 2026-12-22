@@ -260,12 +260,19 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
     <h2 id="contact-title">채용 문의</h2>
     <address class="contact-panel">
       <p>함께 일할 분을 찾고 계신다면<br />편하게 연락 주세요.</p>
-      <a class="email" href={mailto}>{contactEmail}</a>
-      <div class="contact-actions">
-        <a class="button" href={mailto}>메일 보내기</a>
-        <button class="copy" type="button" data-copy={contactEmail} hidden>주소 복사</button>
-        <span class="copy-status" role="status"></span>
+      <div class="contact-mail">
+        <a class="email" href={mailto}>{contactEmail}</a>
+        <div class="contact-actions">
+          <a class="icon-button icon-mail" href={mailto} aria-label="메일 보내기" data-tip="메일 보내기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+          </a>
+          <button class="icon-button" type="button" aria-label="주소 복사" data-tip="주소 복사" data-copy={contactEmail} hidden>
+            <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5h12v12h-12z" /><path d="M15.5 8.5v-5h-12v12h5" /></svg>
+            <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" /></svg>
+          </button>
+        </div>
       </div>
+      <p class="copy-status" role="status"></p>
       <ul class="contact-links">
         <li><a href="https://jongsu.framer.website/resume"><strong>이력서</strong><span>경력과 교육</span></a></li>
         <li><a href="https://github.com/whdtn9507"><strong>GitHub</strong><span>프로젝트 코드</span></a></li>
@@ -315,11 +322,16 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
       try {
         await navigator.clipboard.writeText(button.dataset.copy!);
         status.textContent = '복사했습니다';
+        button.classList.add('is-done');
       } catch {
+        button.classList.remove('is-done');
         status.textContent = '복사하지 못했습니다. 주소를 직접 선택해 주세요';
       }
       clearTimeout(timer);
-      timer = window.setTimeout(() => { status.textContent = ''; }, 4000);
+      timer = window.setTimeout(() => {
+        status.textContent = '';
+        button.classList.remove('is-done');
+      }, 4000);
     });
   }
 </script>

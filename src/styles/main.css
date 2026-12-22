@@ -175,15 +175,22 @@ h2 + .record { margin-top: 1.75rem; }
 .contact-panel { margin-top: 2.25rem; padding: 3.5rem 3.5rem 0; color: #fff; background: var(--ink); }
 .contact-panel p { font-size: 1.375rem; line-height: 1.55; letter-spacing: -0.02em; }
 .contact-panel :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.email { display: inline-block; margin-block: 1rem 1.75rem; padding-block: 0.375rem; font-size: clamp(1.5rem, 5.4vw, 4.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.045em; text-decoration: none; }
+.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-top: 1rem; }
+.email { padding-block: 0.375rem; font-size: clamp(1.5rem, 5.4vw, 4.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.045em; text-decoration: none; }
 .email:hover { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 0.06em; }
-.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.contact-actions .button { color: var(--ink); }
-.contact-actions .button:hover { background: #fff; }
-.copy { min-height: 3.5rem; padding-inline: 1.75rem; border: 1px solid #fff; color: #fff; background: none; font: inherit; font-weight: 700; cursor: pointer; }
-.copy:hover { color: var(--ink); background: #fff; }
-.copy[hidden] { display: none; }
-.contact-links { display: grid; grid-template-columns: 1fr 1fr; margin: 3.5rem -3.5rem 0; border-top: 1px solid #444; }
+.contact-actions { display: flex; gap: 0.75rem; }
+.icon-button { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px solid #fff; color: #fff; background: none; cursor: pointer; }
+.icon-button[hidden] { display: none; }
+.icon-button svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.icon-mail { border-color: var(--point); color: var(--ink); background: var(--point); }
+.icon-button:hover { border-color: #fff; color: var(--ink); background: #fff; }
+.icon-done, .is-done .icon-copy { display: none; }
+.is-done .icon-done { display: block; }
+.icon-button::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 0.5rem); left: 50%; padding: 0.25rem 0.625rem; color: var(--ink); background: #fff; font-size: 0.875rem; white-space: nowrap; transform: translateX(-50%); visibility: hidden; }
+.icon-button:focus-visible::after { visibility: visible; }
+@media (hover: hover) { .icon-button:hover::after { visibility: visible; } }
+.contact-panel .copy-status { min-height: 1.7em; margin-top: 0.75rem; font-size: 1rem; }
+.contact-links { display: grid; grid-template-columns: 1fr 1fr; margin: 1.5rem -3.5rem 0; border-top: 1px solid #444; }
 .contact-links li + li { border-left: 1px solid #444; }
 .contact-links a { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: 0 0.875rem; height: 100%; padding: 1.5rem 3.5rem; text-decoration: none; }
 .contact-links strong { font-size: 1.1875rem; }
@@ -215,9 +222,7 @@ h2 + .record { margin-top: 1.75rem; }
   .contact-panel { margin-top: 1.5rem; padding: 2rem 1.25rem 0; }
   .contact-panel p { font-size: 1.125rem; }
   .email { font-size: clamp(1.25rem, 6.7vw, 2.75rem); }
-  .contact-actions :is(.button, .copy) { flex: 1; justify-content: center; padding-inline: 1rem; }
-  .copy-status { flex-basis: 100%; }
-  .contact-links { margin: 2rem -1.25rem 0; }
+  .contact-links { margin: 1rem -1.25rem 0; }
   .contact-links a { padding: 1.25rem; }
   .split, .project, .skills { grid-template-columns: minmax(0, 1fr); }
   .site-header { min-height: 4rem; }
