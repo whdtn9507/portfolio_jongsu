@@ -4,12 +4,15 @@ import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import { projectUrl } from '../data/projects';
 import DeviceShowcase from '../components/DeviceShowcase.astro';
-import animals from '../assets/projects/animals.webp';
-import fcInsight from '../assets/home/fc-insight.webp';
+import fcPc from '../assets/home/fc-insight-tactics.webp';
+import fcPhone from '../assets/home/fc-insight-phone.webp';
+import animalsPc from '../assets/home/animals-pc.webp';
+import animalsPhone from '../assets/home/animals-phone.webp';
+import moodyHome from '../assets/projects/moody-screen-home.webp';
 import moodyPick from '../assets/projects/moody-screen-pick.webp';
 import moodyDetail from '../assets/projects/moody-screen-detail.webp';
 import incheonHome from '../assets/projects/incheon-screen-home.webp';
-import incheonPass from '../assets/projects/incheon-screen-pass.webp';
+import incheonRecommend from '../assets/home/incheon-recommend.webp';
 
 const contactEmail = 'whdtn9506@naver.com';
 
@@ -43,7 +46,6 @@ interface Project {
   status?: string;
   meta: string;
   images: { src: ImageMetadata; alt: string }[];
-  phones?: 'light' | 'gray';
   problem: string;
   work: string;
   resultLabel?: string;
@@ -57,7 +59,10 @@ const projects: Project[] = [
     title: 'FC INSIGHT',
     status: '개발 중',
     meta: '개인, 기획·웹 구현, AI 도구 활용',
-    images: [{ src: fcInsight, alt: 'FC INSIGHT 홈의 소개 문구와 포메이션 체험 화면' }],
+    images: [
+      { src: fcPc, alt: 'FC INSIGHT 전술판의 PC 화면. 선발 배치와 선수 편집' },
+      { src: fcPhone, alt: 'FC INSIGHT 전술판의 모바일 화면' },
+    ],
     problem: 'FC 온라인 경기를 반복해도 전술을 바꾼 뒤 무엇이 달라졌는지 비교하기 어려운 점을 다뤘습니다.',
     work: '경기 복기, 전술판, 누적 분석을 외부 라이브러리 없이 HTML, CSS, JavaScript로 구현했습니다. 전술판의 선수는 끌어서 옮기거나 방향키로 옮길 수 있습니다.',
     resultLabel: '현재까지',
@@ -71,7 +76,10 @@ const projects: Project[] = [
     slug: 'animals',
     title: 'ANIMALS',
     meta: '개인, 기획·디자인·웹 퍼블리싱',
-    images: [{ src: animals, alt: 'ANIMALS 반응형 개선본의 데스크톱 홈 화면' }],
+    images: [
+      { src: animalsPc, alt: 'ANIMALS 반응형 개선본 홈의 PC 화면' },
+      { src: animalsPhone, alt: '같은 홈의 모바일 화면' },
+    ],
     problem: '섹션 높이 고정과 스크롤 스냅 때문에 모바일에서 글을 읽다가 다음 섹션으로 넘어가기 쉬웠습니다.',
     work: '고정 높이와 스냅을 없애고 화면 폭에 맞춰 재배치했습니다. 탭은 방향키로 이동하고, 팝업을 닫으면 열었던 요소로 포커스가 돌아갑니다.',
     result: 'jQuery와 Slick 없이 동작하는 반응형 개선본을 만들었습니다. 슬라이드는 이용자가 직접 넘깁니다.',
@@ -83,10 +91,10 @@ const projects: Project[] = [
     title: 'MOODY',
     meta: '4인 팀, 모바일 UX/UI 디자인, 2026.02–2026.03',
     images: [
+      { src: moodyHome, alt: 'MOODY 홈 화면' },
       { src: moodyPick, alt: 'MOODY 무드 선택 화면' },
       { src: moodyDetail, alt: 'MOODY 광교 호수공원 상세 화면' },
     ],
-    phones: 'light',
     problem: '짧은 여행도 장소를 찾고 비교하는 과정이 길어지면 포기하는 경우가 있었습니다. 20·30대 직장인 44명에게 설문했습니다.',
     work: '4인 팀에서 디자인 시스템과 상세 페이지를 공동 설계했습니다. 상세에서는 위치, 체류 시간, 주차, 주변 코스를 보고 고르도록 정보 순서를 정리했습니다.',
     result: '기분에서 출발하는 탐색 흐름, 모바일 UI, 팀 디자인 시스템을 제작했습니다.',
@@ -97,9 +105,8 @@ const projects: Project[] = [
     meta: '4인 팀, 모바일 UX/UI 디자인, 2026.01–2026.02',
     images: [
       { src: incheonHome, alt: '인천e지 홈 화면의 AI 여행 추천 진입' },
-      { src: incheonPass, alt: '인천e지 패스 상세 화면의 사용 안내' },
+      { src: incheonRecommend, alt: '홈의 AI 여행추천 부분을 확대한 화면. 나의 취향 테스트로 이어지는 안내' },
     ],
-    phones: 'gray',
     problem: 'AI 여행 추천이 목록 안에 있었고, 추천 결과를 패스에 담는 방법이 충분히 안내되지 않았습니다.',
     work: '4인 팀에서 조사와 기획, 화면 설계를 함께 맡았습니다. 설문 51명과 사용성 테스트 4명으로 이용 과정을 살폈습니다.',
     result: '추천을 홈에 배치하고, 상세와 지도에서 패스에 담는 행동을 분명히 보여주는 개선안을 만들었습니다.',
@@ -177,15 +184,20 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
     <h2 id="projects-title">프로젝트</h2>
     {projects.map((project) => (
       <article class="project">
-        <div class:list={['project-media', project.phones && `phones phones-${project.phones}`]}>
-          {project.images.map((image) => (
-            <Image
-              src={image.src}
-              alt={image.alt}
-              widths={project.phones ? [image.src.width] : [480, 720, image.src.width]}
-              sizes={project.phones ? '240px' : '(max-width: 50rem) calc(100vw - 2.5rem), 690px'}
-            />
-          ))}
+        <div class={`project-media media-${project.slug}`}>
+          {project.images.map((image) => {
+            // 휴대폰 화면은 작게, PC와 확대 화면은 크게 표시되는 폭에 맞춰 내려받습니다.
+            const phone = image.src.width < image.src.height;
+            return (
+              <Image
+                src={image.src}
+                alt={image.alt}
+                class={phone ? 'phone' : 'wide'}
+                widths={phone ? [240, 480, image.src.width] : [480, 960, image.src.width]}
+                sizes={phone ? '(max-width: 50rem) 32vw, 220px' : '(max-width: 50rem) 75vw, 520px'}
+              />
+            );
+          })}
         </div>
         <div>
           <h3>{project.title}{project.status && <> <span class="status">{project.status}</span></>}</h3>

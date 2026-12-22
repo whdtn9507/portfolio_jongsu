@@ -142,11 +142,20 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
   margin-top: 2.25rem;
 }
 .project + .project { margin-top: 4rem; }
-.project-media > img { width: 100%; }
-.phones { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 2rem; }
-.phones > img { width: auto; min-width: 0; max-width: calc(50% - 0.625rem); max-height: 30rem; }
-.phones-light { border: 1px solid var(--line); background: #fff; }
-.phones-gray { background: var(--panel); }
+/* 프로젝트 이미지: 바탕 크기는 같게 두고, 작업마다 보여줄 화면의 배치를 다르게 합니다. */
+.project-media { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; }
+.project-media .wide { border-radius: 0.5rem; }
+.media-fc-insight { position: relative; background: #dfeee7; }
+.media-fc-insight .wide { position: absolute; top: 9%; left: 6%; width: 77%; }
+.media-fc-insight .phone { position: absolute; right: 6%; bottom: 6%; width: 27%; filter: drop-shadow(0 0 0.75rem rgb(0 0 0 / 0.55)); }
+.media-animals { align-items: flex-end; gap: 4%; padding: 0 5% 12%; background: #e9f0d8; }
+.media-animals .wide { width: 66%; }
+.media-animals .phone { width: 28%; }
+.media-moody { gap: 3%; padding-inline: 5%; background: #e2effd; }
+.media-moody .phone { width: 31%; }
+.media-incheon-easy { gap: 4%; padding-inline: 5%; background: #d9eef2; }
+.media-incheon-easy .phone { width: 36%; }
+.media-incheon-easy .wide { width: 58%; }
 .status { display: inline-block; margin-left: 0.375rem; padding: 0.125rem 0.5rem; border: 1px solid var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; vertical-align: 0.2em; }
 .case { margin-block: 1.125rem 0.375rem; }
 .case > div { padding-block: 0.75rem; border-top: 1px solid var(--line); }
@@ -208,8 +217,6 @@ h2 + .record { margin-top: 1.75rem; }
   .skills { gap: 0.875rem; margin-top: 1.5rem; }
   .job { margin-top: 1.75rem; }
   .project + .project { margin-top: 3rem; }
-  .phones { gap: 0.75rem; padding: 1.25rem; }
-  .phones > img { max-width: calc(50% - 0.375rem); }
   .record li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .record .period { order: -1; line-height: 1.6; text-align: left; }
 }
