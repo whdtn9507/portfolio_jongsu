@@ -9,6 +9,55 @@
   --gap: 2rem;
 }
 
+/* 글자 크기: 여기 값만 바꾸면 모든 페이지에 적용됩니다. 1rem은 16px입니다. */
+:root {
+  /* 화면 폭에 따라 커지는 제목: clamp(최소, 폭에 비례, 최대) */
+  --text-name: clamp(4rem, 9.6vw, 8.625rem); /* 첫 화면 이름 */
+  --text-page-title: clamp(2.125rem, 5.4vw, 4.25rem); /* 상세 페이지 제목 */
+  --text-message: clamp(1.375rem, 3.4vw, 2.5rem); /* 채용 문의 문구 */
+
+  /* 제목 */
+  --text-title: 2.125rem; /* 홈의 섹션 제목 */
+  --text-lead: 1.8125rem; /* 소개 큰 문장 */
+  --text-company: 1.6875rem; /* 회사 이름 */
+  --text-section: 1.5rem; /* 상세 페이지의 섹션 제목 */
+  --text-heading: 1.4375rem; /* 프로젝트·업무 제목 */
+  --text-record: 1.3125rem; /* 교육·인턴 소제목 */
+  --text-brand: 1.25rem; /* 상단 Portfolio */
+  --text-link: 1.1875rem; /* 채용 문의의 이력서·GitHub */
+  --text-pager: 1.1875rem; /* 상세 페이지 아래 이전·다음 글 */
+  --text-item: 1.125rem; /* 교육 과정·인턴 회사 이름 */
+
+  /* 본문과 작은 글자 */
+  --text-intro: 1.25rem; /* 첫 화면과 상세 페이지의 소개 글 */
+  --text-body: 1.0625rem; /* 기본 본문 */
+  --text-note: 1rem; /* 프로젝트 설명, 기술, 링크 */
+  --text-small: 0.9375rem; /* 기간, 분류 */
+  --text-nav: 0.9375rem; /* 상단 메뉴 */
+  --text-caption: 0.875rem; /* 첫 화면 이미지 설명 */
+  --text-tiny: 0.875rem; /* 상태 표시, 아이콘 이름, 푸터 */
+}
+
+/* 태블릿 이하 (1024px) */
+@media (max-width: 64rem) {
+  :root { --text-name: min((100vw - 2.5rem) / 4.2, 9rem); }
+}
+
+/* 휴대폰과 작은 태블릿 (800px 이하): 적지 않은 크기는 위 값을 그대로 씁니다. */
+@media (max-width: 50rem) {
+  :root {
+    --text-title: 1.6875rem;
+    --text-lead: 1.4375rem;
+    --text-section: 1.3125rem;
+    --text-heading: 1.3125rem;
+    --text-pager: 1rem;
+    --text-intro: 1.0625rem;
+    --text-body: 1rem;
+    --text-nav: 0.875rem;
+    --text-caption: 0.8125rem;
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-padding-top: 4rem; }
@@ -16,7 +65,7 @@ html { scroll-padding-top: 4rem; }
 body {
   color: var(--ink);
   background: var(--bg);
-  font: 400 1.0625rem/1.7 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font: 400 var(--text-body)/1.7 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -32,12 +81,12 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-h2 { font-size: 2.125rem; line-height: 1.3; letter-spacing: -0.035em; }
-h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
+h2 { font-size: var(--text-title); line-height: 1.3; letter-spacing: -0.035em; }
+h3, h4 { font-size: var(--text-heading); line-height: 1.4; letter-spacing: -0.03em; }
 
 .page { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
 .muted { color: var(--muted); }
-.meta { color: var(--muted); font-size: 0.9375rem; }
+.meta { color: var(--muted); font-size: var(--text-small); }
 
 .skip-link {
   position: absolute;
@@ -53,7 +102,7 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
 
 .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .link:hover, .site-header nav a:hover { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; }
-.link-strong { font-size: 1rem; font-weight: 700; }
+.link-strong { font-size: var(--text-note); font-weight: 700; }
 .links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); }
@@ -75,8 +124,8 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
 }
 .site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .site-header nav a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
-.site-name { font-size: 1.25rem; font-weight: 700; }
-.site-header nav { display: flex; gap: 1.75rem; font-size: 0.9375rem; }
+.site-name { font-size: var(--text-brand); font-weight: 700; }
+.site-header nav { display: flex; gap: 1.75rem; font-size: var(--text-nav); }
 
 /* 첫 화면 */
 .hero {
@@ -88,13 +137,13 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
 .hero-copy { display: flex; flex-direction: column; gap: 2.75rem; }
 .hero h1 {
   margin-left: -0.04em;
-  font-size: clamp(4rem, 9.6vw, 8.625rem);
+  font-size: var(--text-name);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.055em;
 }
 .hero h1 span { color: var(--point); }
-.hero-copy p { max-width: 25em; font-size: 1.25rem; line-height: 1.65; }
+.hero-copy p { max-width: 25em; font-size: var(--text-intro); line-height: 1.65; }
 .hero-actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; }
 .button {
   display: inline-flex;
@@ -113,10 +162,10 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
 .button:hover { border-color: var(--point); color: var(--ink); background: var(--point); }
 .hero-devices { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; }
 .devices { display: block; width: 100%; height: auto; }
-.hero-devices figcaption { color: var(--muted); font-size: 0.875rem; text-align: right; }
+.hero-devices figcaption { color: var(--muted); font-size: var(--text-caption); text-align: right; }
 
 /* 소개 */
-.lead { max-width: 24em; margin-bottom: 1rem; text-wrap: balance; font-size: 1.8125rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.035em; }
+.lead { max-width: 24em; margin-bottom: 1rem; text-wrap: balance; font-size: var(--text-lead); font-weight: 700; line-height: 1.45; letter-spacing: -0.035em; }
 .about-text { max-width: 39em; color: var(--muted); }
 .skills {
   display: grid;
@@ -127,11 +176,11 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
   border-top: 1px solid var(--line);
 }
 .skills dt { font-weight: 700; }
-.skills dd { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.skills dd { color: var(--muted); font-size: var(--text-note); line-height: 1.6; }
 
 /* 경력 */
 .job { margin-top: 2.5rem; }
-.company { margin-bottom: 0.375rem; font-size: 1.6875rem; }
+.company { margin-bottom: 0.375rem; font-size: var(--text-company); }
 .job-works { display: grid; gap: 2.25rem; }
 .points { max-width: 41em; margin-block: 0.875rem 0.375rem; }
 .points li { position: relative; padding-left: 1.125rem; }
@@ -160,27 +209,27 @@ h3, h4 { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.03em; }
 .media-incheon-easy { gap: 4%; padding-inline: 5%; background: #d9eef2; }
 .media-incheon-easy .phone { width: 36%; }
 .media-incheon-easy .wide { width: 58%; }
-.status { display: inline-block; margin-left: 0.375rem; padding: 0.125rem 0.5rem; border: 1px solid var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; vertical-align: 0.2em; }
+.status { display: inline-block; margin-left: 0.375rem; padding: 0.125rem 0.5rem; border: 1px solid var(--ink); font-size: var(--text-tiny); font-weight: 600; line-height: 1.5; letter-spacing: 0; vertical-align: 0.2em; }
 .case { margin-block: 1.125rem 0.375rem; }
 .case > div { padding-block: 0.75rem; border-top: 1px solid var(--line); }
-.case dt { font-size: 0.9375rem; font-weight: 700; }
-.case dd { font-size: 1rem; line-height: 1.65; }
+.case dt { font-size: var(--text-small); font-weight: 700; }
+.case dd { font-size: var(--text-note); line-height: 1.65; }
 
 /* 교육·인턴·자격증 */
 .record { padding-block: 1.375rem; border-top: 1px solid var(--line); }
 h2 + .record { margin-top: 1.75rem; }
-.record h3 { font-size: 1.3125rem; }
-.record h4 { font-size: 1.125rem; line-height: 1.6; letter-spacing: -0.02em; }
+.record h3 { font-size: var(--text-record); }
+.record h4 { font-size: var(--text-item); line-height: 1.6; letter-spacing: -0.02em; }
 .record li { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: 1.5rem; }
 .record li + li { margin-top: 1.125rem; }
-.record li p { max-width: 36em; font-size: 1rem; }
-.record .period { color: var(--muted); font-size: 0.9375rem; line-height: 1.9; text-align: right; }
+.record li p { max-width: 36em; font-size: var(--text-note); }
+.record .period { color: var(--muted); font-size: var(--text-small); line-height: 1.9; text-align: right; }
 
 /* 문의·푸터 */
 .contact-panel { margin-top: 2.25rem; padding: 3.5rem 3.5rem 0; color: #fff; background: var(--ink); }
 .contact-panel :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .contact-mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; }
-.contact-mail p { font-size: clamp(1.375rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.4; letter-spacing: -0.035em; }
+.contact-mail p { font-size: var(--text-message); font-weight: 700; line-height: 1.4; letter-spacing: -0.035em; }
 .contact-actions { display: flex; gap: 0.75rem; }
 .icon-button { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px solid #fff; color: #fff; background: none; cursor: pointer; }
 .icon-button[hidden] { display: none; }
@@ -189,15 +238,15 @@ h2 + .record { margin-top: 1.75rem; }
 .icon-button:hover { border-color: #fff; color: var(--ink); background: #fff; }
 .icon-done, .is-done .icon-copy { display: none; }
 .is-done .icon-done { display: block; }
-.icon-button::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 0.5rem); left: 50%; padding: 0.25rem 0.625rem; color: var(--ink); background: #fff; font-size: 0.875rem; white-space: nowrap; transform: translateX(-50%); visibility: hidden; }
+.icon-button::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 0.5rem); left: 50%; padding: 0.25rem 0.625rem; color: var(--ink); background: #fff; font-size: var(--text-tiny); white-space: nowrap; transform: translateX(-50%); visibility: hidden; }
 .icon-button:focus-visible::after { visibility: visible; }
 @media (hover: hover) { .icon-button:hover::after { visibility: visible; } }
-.contact-panel .copy-status { min-height: 1.7em; margin-top: 0.75rem; font-size: 1rem; }
+.contact-panel .copy-status { min-height: 1.7em; margin-top: 0.75rem; font-size: var(--text-note); }
 .contact-links { display: grid; grid-template-columns: 1fr 1fr; margin: 1.5rem -3.5rem 0; border-top: 1px solid #444; }
 .contact-links li + li { border-left: 1px solid #444; }
 .contact-links a { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: 0 0.875rem; height: 100%; padding: 1.5rem 3.5rem; text-decoration: none; }
-.contact-links strong { font-size: 1.1875rem; }
-.contact-links span { color: #c4c4c0; font-size: 0.9375rem; }
+.contact-links strong { font-size: var(--text-link); }
+.contact-links span { color: #c4c4c0; font-size: var(--text-small); }
 .contact-links a:focus-visible { outline-offset: -6px; }
 .contact-links a:hover strong { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 
@@ -208,32 +257,27 @@ h2 + .record { margin-top: 1.75rem; }
   padding-block: 1rem 1.75rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-tiny);
 }
 
 @media (max-width: 64rem) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 3rem 3.5rem; }
-  .hero h1 { font-size: min((100vw - 2.5rem) / 4.2, 9rem); white-space: nowrap; }
+  .hero h1 { white-space: nowrap; }
 }
 
 @media (max-width: 50rem) {
   :root { --gap: 1.25rem; }
-  body { font-size: 1rem; }
-  h2 { font-size: 1.6875rem; }
-  h3, h4 { font-size: 1.3125rem; }
   .section { padding-block: 2.75rem 3.25rem; }
   .contact-panel { margin-top: 1.5rem; padding: 2rem 1.25rem 0; }
   .contact-links { margin: 1rem -1.25rem 0; }
   .contact-links a { padding: 1.25rem; }
   .split, .project, .skills { grid-template-columns: minmax(0, 1fr); }
   .site-header { min-height: 4rem; }
-  .site-header nav { gap: 0.8125rem; font-size: 0.875rem; }
+  .site-header nav { gap: 0.8125rem; }
   .hero { gap: 2rem; padding-block: 2.25rem 2.75rem; }
   .hero-copy { gap: 1.5rem; }
-  .hero-copy p { font-size: 1.0625rem; }
   .button { flex: 1; min-width: 0; max-width: 12rem; padding-inline: 0.75rem; }
-  .hero-devices figcaption { font-size: 0.8125rem; text-align: left; }
-  .lead { font-size: 1.4375rem; }
+  .hero-devices figcaption { text-align: left; }
   .skills { gap: 0.875rem; margin-top: 1.5rem; }
   .job { margin-top: 1.75rem; }
   .project + .project { margin-top: 3rem; }
@@ -252,20 +296,20 @@ h2 + .record { margin-top: 1.75rem; }
 
 /* 상세 페이지 */
 .detail-header { padding-block: 2.5rem 3rem; }
-.detail-header h1 { max-width: 16em; margin-top: 1rem; font-size: clamp(2.125rem, 5.4vw, 4.25rem); line-height: 1.15; letter-spacing: -0.045em; text-wrap: balance; }
-.detail-lead { max-width: 34em; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.65; }
+.detail-header h1 { max-width: 16em; margin-top: 1rem; font-size: var(--text-page-title); line-height: 1.15; letter-spacing: -0.045em; text-wrap: balance; }
+.detail-lead { max-width: 34em; margin-top: 1.25rem; font-size: var(--text-intro); line-height: 1.65; }
 .facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block: 2rem 0.75rem; padding-top: 1.125rem; border-top: 1px solid var(--line); }
-.facts dt { font-size: 0.9375rem; font-weight: 700; }
-.facts dd { color: var(--muted); font-size: 1rem; }
+.facts dt { font-size: var(--text-small); font-weight: 700; }
+.facts dd { color: var(--muted); font-size: var(--text-note); }
 .detail-intro { padding-bottom: 3rem; }
 .detail-section { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); }
-.detail-section h2 { font-size: 1.5rem; line-height: 1.4; }
+.detail-section h2 { font-size: var(--text-section); line-height: 1.4; }
 .prose > * + * { margin-top: 1.25rem; }
 .prose p, .prose ul { max-width: 41em; }
 .prose li { position: relative; padding-left: 1.125rem; }
 .prose li + li { margin-top: 0.5rem; }
 .prose li::before { position: absolute; top: 0.78em; left: 0; width: 7px; height: 2px; background: var(--ink); content: ''; }
-.prose em { color: var(--muted); font-size: 0.9375rem; font-style: normal; }
+.prose em { color: var(--muted); font-size: var(--text-small); font-style: normal; }
 .shots { display: flex; align-items: flex-start; gap: 1.25rem; }
 .shots > div { min-width: 0; }
 .shots img { width: 100%; }
@@ -275,23 +319,20 @@ h2 + .record { margin-top: 1.75rem; }
 .detail-moody .shots-phones > div, .detail-incheon-easy .shots-phones > div { max-width: 17rem; }
 
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
-.pager a { font-size: 1.1875rem; font-weight: 700; line-height: 1.45; text-decoration: none; }
+.pager a { font-size: var(--text-pager); font-weight: 700; line-height: 1.45; text-decoration: none; }
 .pager a:hover { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; }
-.pager span { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
+.pager span { display: block; color: var(--muted); font-size: var(--text-small); font-weight: 400; }
 .pager-next { grid-column: 2; text-align: right; }
 
 @media (max-width: 50rem) {
   .detail-header { padding-block: 1.5rem 2rem; }
   .detail-header h1 { margin-top: 0.5rem; }
-  .detail-lead { font-size: 1.0625rem; }
   .facts { flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
   .detail-intro { padding-bottom: 2rem; }
   .detail-section { gap: 0.75rem; padding-block: 1.75rem 2.25rem; }
-  .detail-section h2 { font-size: 1.3125rem; }
   .shots { gap: 0.75rem; }
   .shots-phones { padding: 1rem; }
   .shots-mixed { flex-direction: column; align-items: center; }
   .shots-mixed > div { flex: none !important; width: 100%; }
   .shots-mixed > div:has(img[height='1150']) { width: 60%; }
-  .pager a { font-size: 1rem; }
 }

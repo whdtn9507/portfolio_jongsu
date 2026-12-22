@@ -27,6 +27,7 @@ npm run preview
 | 수정 대상 | 파일 |
 | --- | --- |
 | 홈 문구, 경력, 프로젝트, 교육, 자격증, 이메일 | [`src/pages/index.astro`](src/pages/index.astro) |
+| 글자 크기 (PC·휴대폰) | [`src/styles/main.css`](src/styles/main.css) 맨 위의 `--text-` 변수 |
 | 첫 화면의 노트북·태블릿·휴대폰 화면 | [`src/components/DeviceShowcase.astro`](src/components/DeviceShowcase.astro) |
 | 프로젝트 상세 글 | [`src/content/projects/`](src/content/projects/) |
 | 상세 페이지 순서와 사용 기술 | [`src/data/projects.ts`](src/data/projects.ts) |
