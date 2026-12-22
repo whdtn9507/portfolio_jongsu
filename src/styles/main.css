@@ -260,6 +260,14 @@ h2 + .record { margin-top: 1.75rem; }
   font-size: var(--text-tiny);
 }
 
+/* 맨 위로: 화면 오른쪽 아래에 고정됩니다. 흰 테두리는 검은 채용 문의 영역 위에서도 버튼이 보이게 합니다. */
+.to-top { position: fixed; z-index: 1; right: 1.5rem; bottom: 1.5rem; width: 3rem; height: 3rem; background: var(--ink); opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.to-top.is-visible { opacity: 1; visibility: visible; }
+.to-top:hover { background: var(--point); }
+.to-top:focus-visible { outline-color: var(--point); }
+.to-top::after { color: #fff; background: var(--ink); }
+@media (scripting: none) { .to-top { opacity: 1; visibility: visible; } }
+
 @media (max-width: 64rem) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 3rem 3.5rem; }
   .hero h1 { white-space: nowrap; }
@@ -278,6 +286,7 @@ h2 + .record { margin-top: 1.75rem; }
   .hero-copy { gap: 1.5rem; }
   .button { flex: 1; min-width: 0; max-width: 12rem; padding-inline: 0.75rem; }
   .hero-devices figcaption { text-align: left; }
+  .to-top { right: 1rem; bottom: 1rem; }
   .skills { gap: 0.875rem; margin-top: 1.5rem; }
   .job { margin-top: 1.75rem; }
   .project + .project { margin-top: 3rem; }

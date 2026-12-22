@@ -72,15 +72,25 @@ const shareUrl = new URL(shareImage.src, Astro.site);
 
       <footer class="site-footer">
         <p>© {new Date().getFullYear()} 한종수</p>
-        <a class="link" href="#top">맨 위로</a>
       </footer>
     </div>
+
+    <a class="icon-button to-top" href="#top" aria-label="맨 위로" data-tip="맨 위로">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4.5M5 11.5l7-7 7 7" /></svg>
+    </a>
 
     <script>
       document.addEventListener('click', (event) => {
         const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
         if (link) document.documentElement.dataset.smooth = '';
       });
+
+      // 화면을 반쯤 내리면 맨 위로 버튼을 보여줍니다.
+      const toTop = document.querySelector('.to-top');
+      const showToTop = () => toTop?.classList.toggle('is-visible', window.scrollY > window.innerHeight / 2);
+      window.addEventListener('scroll', showToTop, { passive: true });
+      window.addEventListener('resize', showToTop);
+      showToTop();
     </script>
   </body>
 </html>
