@@ -12,9 +12,9 @@ source: https://jongsu.framer.website/work/animals
 
 ![ANIMALS 데스크톱 홈 화면](../../assets/projects/animals.webp) ![ANIMALS 모바일 천연기념물 소개 화면](../../assets/projects/animals-mobile.webp)
 
-## 메뉴·탭·팝업 구현
+## 메뉴와 동물 카드 구현
 
-모바일 메뉴는 Escape나 바깥 영역을 눌러 닫을 수 있게 했습니다. 탭은 방향키와 Home·End로 이동하고, 팝업을 닫으면 열었던 요소로 포커스가 돌아갑니다. 슬라이드는 수동으로 전환하도록 바꾸고 jQuery와 Slick 의존성을 제거했습니다.
+모바일 메뉴는 Escape나 바깥 영역을 눌러 닫을 수 있게 했습니다. 천연기념물 카드는 마우스, 터치, 키보드로 모두 열 수 있고 한 번에 한 장만 펼쳐집니다. Escape를 누르면 닫히고, 닫힌 설명은 화면 낭독기에서도 읽지 않습니다. 슬라이드는 수동으로 전환하도록 바꾸고 jQuery와 Slick 의존성을 제거했습니다.
 
 ## 공개한 결과
 
