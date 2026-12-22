@@ -44,7 +44,7 @@ npm run preview
 
 - [홈](https://jongsu.framer.website/)과 [이력서](https://jongsu.framer.website/resume)를 바탕으로 실무 경력과 인턴 경험을 정리했습니다.
 - Framer 사이트맵에 공개된 프로젝트 17개의 글을 옮겼고, 홈에는 대표 작업만 연결했습니다. 각 글의 `source`에 원본 주소를 적었으며, 공개 데모와 소스가 있는 작업은 상세에서 바로 열 수 있습니다.
-- 건국대 메인 화면은 Framer에 게시된 사용자 제공 화면입니다. ANIMALS 이미지는 반응형 개선 검토본이고, MOODY 앱 목업은 4인 팀의 공동 산출물입니다. 이미지는 `src/assets/projects/`에 WebP로 보관합니다.
+- 건국대 메인 화면은 Framer에 게시된 사용자 제공 화면입니다. ANIMALS 이미지는 반응형으로 고친 화면이고, MOODY 앱 목업은 4인 팀의 공동 산출물입니다. 이미지는 `src/assets/projects/`에 WebP로 보관합니다.
 - LG전자 이미지는 Framer 원본에 게시된 Uptodown 제공 공개 소개 화면입니다. 인턴 업무의 내부 화면은 사이트에 포함하지 않았습니다. 환류 효과나 접근성 인증 등 원문에서 확인되지 않는 성과는 추가하지 않습니다.
 
 ## 이전 디자인

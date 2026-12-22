@@ -10,14 +10,14 @@ source: https://jongsu.framer.website/work/animals
 
 섹션마다 화면 높이를 고정하고 스크롤 스냅을 써서, 모바일에서 글을 읽다가 다음 섹션으로 넘어가기가 쉬웠습니다. 스냅과 높이 고정을 제거하고 화면 폭에 맞춰 카드, 메뉴, 진로 안내 페이지가 재배치되도록 수정했습니다.
 
-![ANIMALS 반응형 수정본의 데스크톱 홈 화면](../../assets/projects/animals.webp) ![ANIMALS 반응형 수정본의 모바일 천연기념물 소개 화면](../../assets/projects/animals-mobile.webp)
+![ANIMALS 데스크톱 홈 화면](../../assets/projects/animals.webp) ![ANIMALS 모바일 천연기념물 소개 화면](../../assets/projects/animals-mobile.webp)
 
 ## 메뉴·탭·팝업 구현
 
 모바일 메뉴는 Escape나 바깥 영역을 눌러 닫을 수 있게 했습니다. 탭은 방향키와 Home·End로 이동하고, 팝업을 닫으면 열었던 요소로 포커스가 돌아갑니다. 슬라이드는 수동으로 전환하도록 바꾸고 jQuery와 Slick 의존성을 제거했습니다.
 
-## 개선 전후 살펴보기
+## 공개한 결과
 
-위 화면은 반응형으로 고친 개선본입니다. 공개 중인 웹사이트에는 아직 반영하지 않아 개선 전 모습이 보입니다. 바꾼 내용은 GitHub에서 확인할 수 있습니다.
+고친 화면을 공개 중인 웹사이트에 반영했습니다. 무엇을 어떻게 바꿨는지는 GitHub에서 볼 수 있습니다.
 
-[개선 코드 보기](https://github.com/whdtn9507/port/pull/3) · [개선 전 웹사이트 보기](https://whdtn9507.github.io/port/08/)
+[웹사이트 보기](https://whdtn9507.github.io/port/08/) · [개선 코드 보기](https://github.com/whdtn9507/port/pull/3)

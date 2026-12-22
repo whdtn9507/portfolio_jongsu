@@ -28,7 +28,7 @@ export const previews: Record<string, { image: ImageMetadata; alt: string; examp
   'support-bot': { image: botExample, alt: '말풍선과 안내 문서, 돋보기로 표현한 챗봇 점검 예시 이미지', example: true },
   'e-contract': { image: contractExample, alt: '문서와 체크리스트로 표현한 계약 대조 업무 예시 이미지', example: true },
   'fc-insight': { image: fcInsight, alt: 'FC INSIGHT 홈의 소개 문구와 포메이션 체험 화면' },
-  animals: { image: animals, alt: 'ANIMALS 반응형 개선본의 데스크톱 홈' },
+  animals: { image: animals, alt: 'ANIMALS 데스크톱 홈' },
   moody: { image: moody, alt: 'MOODY의 모바일 무드 선택 화면' },
   'incheon-easy': { image: incheon, alt: '인천e지의 AI 여행 추천 홈 화면 개선안' },
   marvel: { image: marvel, alt: 'MARVEL 콘텐츠 사이트의 영화 포스터 목록' },
