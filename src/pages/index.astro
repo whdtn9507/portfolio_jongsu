@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import { projectUrl } from '../data/projects';
 import DeviceShowcase from '../components/DeviceShowcase.astro';
-import fcPc from '../assets/home/fc-insight-tactics.webp';
+import fcPc from '../assets/home/fc-insight.webp';
 import fcPhone from '../assets/home/fc-insight-phone.webp';
 import animalsPc from '../assets/home/animals-pc.webp';
 import animalsPhone from '../assets/home/animals-phone.webp';
@@ -15,6 +15,7 @@ import incheonHome from '../assets/projects/incheon-screen-home.webp';
 import incheonRecommend from '../assets/home/incheon-recommend.webp';
 
 const contactEmail = 'whdtn9506@naver.com';
+const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`;
 
 const works = [
   {
@@ -60,8 +61,8 @@ const projects: Project[] = [
     status: '개발 중',
     meta: '개인, 기획·웹 구현, AI 도구 활용',
     images: [
-      { src: fcPc, alt: 'FC INSIGHT 전술판의 PC 화면. 선발 배치와 선수 편집' },
-      { src: fcPhone, alt: 'FC INSIGHT 전술판의 모바일 화면' },
+      { src: fcPc, alt: 'FC INSIGHT 홈의 PC 화면. 경기를 읽고, 플레이를 바꾸다' },
+      { src: fcPhone, alt: '선발 배치를 편집하는 전술판 상세의 모바일 화면' },
     ],
     problem: 'FC 온라인 경기를 반복해도 전술을 바꾼 뒤 무엇이 달라졌는지 비교하기 어려운 점을 다뤘습니다.',
     work: '경기 복기, 전술판, 누적 분석을 외부 라이브러리 없이 HTML, CSS, JavaScript로 구현했습니다. 전술판의 선수는 끌어서 옮기거나 방향키로 옮길 수 있습니다.',
@@ -78,7 +79,7 @@ const projects: Project[] = [
     meta: '개인, 기획·디자인·웹 퍼블리싱',
     images: [
       { src: animalsPc, alt: 'ANIMALS 반응형 개선본 홈의 PC 화면' },
-      { src: animalsPhone, alt: '같은 홈의 모바일 화면' },
+      { src: animalsPhone, alt: '천연기념물 동물을 소개하는 상세 페이지의 모바일 화면' },
     ],
     problem: '섹션 높이 고정과 스크롤 스냅 때문에 모바일에서 글을 읽다가 다음 섹션으로 넘어가기 쉬웠습니다.',
     work: '고정 높이와 스냅을 없애고 화면 폭에 맞춰 재배치했습니다. 탭은 방향키로 이동하고, 팝업을 닫으면 열었던 요소로 포커스가 돌아갑니다.',
@@ -255,14 +256,20 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
     )}
   </section>
 
-  <section class="section" id="contact" aria-labelledby="contact-title">
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">채용 문의</h2>
-    <address>
-      <a class="email" href={`mailto:${contactEmail}?subject=${encodeURIComponent('한종수 님 채용 문의')}`}>{contactEmail}</a>
-      <div class="links">
-        <a class="link" href="https://jongsu.framer.website/resume">이력서 보기</a>
-        <a class="link" href="https://github.com/whdtn9507">GitHub</a>
+    <address class="contact-panel">
+      <p>함께 일할 분을 찾고 계신다면<br />편하게 연락 주세요.</p>
+      <a class="email" href={mailto}>{contactEmail}</a>
+      <div class="contact-actions">
+        <a class="button" href={mailto}>메일 보내기</a>
+        <button class="copy" type="button" data-copy={contactEmail} hidden>주소 복사</button>
+        <span class="copy-status" role="status"></span>
       </div>
+      <ul class="contact-links">
+        <li><a href="https://jongsu.framer.website/resume"><strong>이력서</strong><span>경력과 교육</span></a></li>
+        <li><a href="https://github.com/whdtn9507"><strong>GitHub</strong><span>프로젝트 코드</span></a></li>
+      </ul>
     </address>
   </section>
 </PageLayout>
@@ -294,4 +301,25 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   update();
+</script>
+
+<script>
+  // 메일 앱이 없는 환경에서도 주소를 쓸 수 있게 복사 버튼을 제공합니다.
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector('.copy-status');
+  let timer = 0;
+
+  if (button && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        status.textContent = '복사했습니다';
+      } catch {
+        status.textContent = '복사하지 못했습니다. 주소를 직접 선택해 주세요';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  }
 </script>
