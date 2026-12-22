@@ -262,9 +262,8 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">채용 문의</h2>
     <address class="contact-panel">
-      <p>함께 일할 분을 찾고 계신다면<br />편하게 연락 주세요.</p>
       <div class="contact-mail">
-        <a class="email" href={mailto}>{contactEmail}</a>
+        <p>함께 일할 분을 찾고 계신다면<br />편하게 연락 주세요.</p>
         <div class="contact-actions">
           <a class="icon-button icon-mail" href={mailto} aria-label="메일 보내기" data-tip="메일 보내기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
@@ -324,11 +323,11 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy!);
-        status.textContent = '복사했습니다';
+        status.textContent = `${button.dataset.copy} 복사됨`;
         button.classList.add('is-done');
       } catch {
         button.classList.remove('is-done');
-        status.textContent = '복사하지 못했습니다. 주소를 직접 선택해 주세요';
+        status.textContent = `복사하지 못했습니다. ${button.dataset.copy}으로 연락해 주세요`;
       }
       clearTimeout(timer);
       timer = window.setTimeout(() => {
