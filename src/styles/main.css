@@ -24,7 +24,6 @@
   --text-heading: 1.4375rem; /* 프로젝트·업무 제목 */
   --text-record: 1.3125rem; /* 교육·인턴 소제목 */
   --text-brand: 1.25rem; /* 상단 Portfolio */
-  --text-link: 1.1875rem; /* 채용 문의의 이력서·GitHub */
   --text-pager: 1.1875rem; /* 상세 페이지 아래 이전·다음 글 */
   --text-item: 1.125rem; /* 교육 과정·인턴 회사 이름 */
 
@@ -226,7 +225,7 @@ h2 + .record { margin-top: 1.75rem; }
 .record .period { color: var(--muted); font-size: var(--text-small); line-height: 1.9; text-align: right; }
 
 /* 문의·푸터 */
-.contact-panel { margin-top: 2.25rem; padding: 3.5rem 3.5rem 0; color: #fff; background: var(--ink); }
+.contact-panel { margin-top: 2.25rem; padding: 3.5rem 3.5rem 1.25rem; color: #fff; background: var(--ink); }
 .contact-panel :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .contact-mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; }
 .contact-mail p { font-size: var(--text-message); font-weight: 700; line-height: 1.4; letter-spacing: -0.035em; }
@@ -242,13 +241,6 @@ h2 + .record { margin-top: 1.75rem; }
 .icon-button:focus-visible::after { visibility: visible; }
 @media (hover: hover) { .icon-button:hover::after { visibility: visible; } }
 .contact-panel .copy-status { min-height: 1.7em; margin-top: 0.75rem; font-size: var(--text-note); }
-.contact-links { display: grid; grid-template-columns: 1fr 1fr; margin: 1.5rem -3.5rem 0; border-top: 1px solid #444; }
-.contact-links li + li { border-left: 1px solid #444; }
-.contact-links a { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: 0 0.875rem; height: 100%; padding: 1.5rem 3.5rem; text-decoration: none; }
-.contact-links strong { font-size: var(--text-link); }
-.contact-links span { color: #c4c4c0; font-size: var(--text-small); }
-.contact-links a:focus-visible { outline-offset: -6px; }
-.contact-links a:hover strong { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 
 .site-footer {
   display: flex;
@@ -277,8 +269,6 @@ h2 + .record { margin-top: 1.75rem; }
   :root { --gap: 1.25rem; }
   .section { padding-block: 2.75rem 3.25rem; }
   .contact-panel { margin-top: 1.5rem; padding: 2rem 1.25rem 0; }
-  .contact-links { margin: 1rem -1.25rem 0; }
-  .contact-links a { padding: 1.25rem; }
   .split, .project, .skills { grid-template-columns: minmax(0, 1fr); }
   .site-header { min-height: 4rem; }
   .site-header nav { gap: 0.8125rem; }
