@@ -225,22 +225,17 @@ h2 + .record { margin-top: 1.75rem; }
 .record .period { color: var(--muted); font-size: var(--text-small); line-height: 1.9; text-align: right; }
 
 /* 문의·푸터 */
-.contact-panel { margin-top: 2.25rem; padding: 3.5rem 3.5rem 1.25rem; color: #fff; background: var(--ink); }
-.contact-panel :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.contact-panel { margin-top: 2.25rem; padding: 3.5rem; color: #fff; background: var(--ink); }
+.contact-panel a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .contact-mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; }
 .contact-mail p { font-size: var(--text-message); font-weight: 700; line-height: 1.4; letter-spacing: -0.035em; }
-.contact-actions { display: flex; gap: 0.75rem; }
 .icon-button { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px solid #fff; color: #fff; background: none; cursor: pointer; }
-.icon-button[hidden] { display: none; }
 .icon-button svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 1.75; }
 .icon-mail { border-color: var(--point); color: var(--ink); background: var(--point); }
 .icon-button:hover { border-color: #fff; color: var(--ink); background: #fff; }
-.icon-done, .is-done .icon-copy { display: none; }
-.is-done .icon-done { display: block; }
 .icon-button::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 0.5rem); left: 50%; padding: 0.25rem 0.625rem; color: var(--ink); background: #fff; font-size: var(--text-tiny); white-space: nowrap; transform: translateX(-50%); visibility: hidden; }
 .icon-button:focus-visible::after { visibility: visible; }
 @media (hover: hover) { .icon-button:hover::after { visibility: visible; } }
-.contact-panel .copy-status { min-height: 1.7em; margin-top: 0.75rem; font-size: var(--text-note); }
 
 .site-footer {
   display: flex;
@@ -268,7 +263,7 @@ h2 + .record { margin-top: 1.75rem; }
 @media (max-width: 50rem) {
   :root { --gap: 1.25rem; }
   .section { padding-block: 2.75rem 3.25rem; }
-  .contact-panel { margin-top: 1.5rem; padding: 2rem 1.25rem 0; }
+  .contact-panel { margin-top: 1.5rem; padding: 2rem 1.25rem; }
   .split, .project, .skills { grid-template-columns: minmax(0, 1fr); }
   .site-header { min-height: 4rem; }
   .site-header nav { gap: 0.8125rem; }

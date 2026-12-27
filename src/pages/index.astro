@@ -264,17 +264,10 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
     <address class="contact-panel">
       <div class="contact-mail">
         <p>함께 일할 분을 찾고 계신다면<br />편하게 연락 주세요.</p>
-        <div class="contact-actions">
-          <a class="icon-button icon-mail" href={mailto} aria-label="메일 보내기" data-tip="메일 보내기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
-          </a>
-          <button class="icon-button" type="button" aria-label="주소 복사" data-tip="주소 복사" data-copy={contactEmail} hidden>
-            <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5h12v12h-12z" /><path d="M15.5 8.5v-5h-12v12h5" /></svg>
-            <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" /></svg>
-          </button>
-        </div>
+        <a class="icon-button icon-mail" href={mailto} aria-label="메일 보내기" data-tip="메일 보내기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+        </a>
       </div>
-      <p class="copy-status" role="status"></p>
     </address>
   </section>
 </PageLayout>
@@ -306,30 +299,4 @@ const extraTitle = certificates.length ? '교육·인턴·자격증' : '교육·
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   update();
-</script>
-
-<script>
-  // 메일 앱이 없는 환경에서도 주소를 쓸 수 있게 복사 버튼을 제공합니다.
-  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
-  const status = document.querySelector('.copy-status');
-  let timer = 0;
-
-  if (button && status && navigator.clipboard) {
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy!);
-        status.textContent = `${button.dataset.copy} 복사됨`;
-        button.classList.add('is-done');
-      } catch {
-        button.classList.remove('is-done');
-        status.textContent = `복사하지 못했습니다. ${button.dataset.copy}으로 연락해 주세요`;
-      }
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        status.textContent = '';
-        button.classList.remove('is-done');
-      }, 4000);
-    });
-  }
 </script>
