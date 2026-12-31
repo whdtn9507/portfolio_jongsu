@@ -304,6 +304,9 @@ h2 + .record { margin-top: 1.75rem; }
 .prose li + li { margin-top: 0.5rem; }
 .prose li::before { position: absolute; top: 0.78em; left: 0; width: 7px; height: 2px; background: var(--ink); content: ''; }
 .prose em { color: var(--muted); font-size: var(--text-small); font-style: normal; }
+/* FC INSIGHT의 주요 화면처럼 소제목이 이미지 뒤에 이어질 때 간격을 넓힙니다. */
+.detail-fc-insight .prose h3 { font-size: var(--text-record); }
+.detail-fc-insight .prose .shots + h3 { margin-top: 3rem; }
 .shots { display: flex; align-items: flex-start; gap: 1.25rem; }
 .shots > div { min-width: 0; }
 .shots img { width: 100%; }
